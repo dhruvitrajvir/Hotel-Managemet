@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospitality Analytics & Reports | Grand Royale Hotel & Resort</title>
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏨</text></svg>">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <div class="brand-title">Grand Royale</div>
+        <div class="brand-subtitle">Palace & Resort</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main Operations</div>
+      <a href="dashboard.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="rooms.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+        <span>Rooms & Suites</span>
+        <span class="nav-badge">12</span>
+      </a>
+      <a href="bookings.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+        <span>Reservations</span>
+      </a>
+      <a href="customers.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Guest Directory</span>
+      </a>
+      <a href="payments.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Billing & Folio</span>
+      </a>
+
+      <div class="nav-section-title">Administration</div>
+      <a href="reports.html" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+        <span>Reports & Analytics</span>
+      </a>
+      <a href="profile.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        <span>Property Settings</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-mini-card">
+        <div class="user-avatar-sm">A</div>
+        <div class="user-mini-meta">
+          <div class="user-mini-name">Admin Executive</div>
+          <div class="user-mini-role">Staff Terminal</div>
+        </div>
+      </div>
+      <button type="button" class="btn-sidebar-logout" onclick="handleStaffLogout()" style="width: 100%; border: none; cursor: pointer; text-align: left;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Exit Terminal</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-menu-toggle" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="22" height="22"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+        </button>
+        <div class="topbar-clock">
+          <span class="status-dot"></span>
+          <span id="liveClock">Loading Clock...</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Theme"></button>
+        <div class="user-profile-badge" onclick="window.location.href='profile.html'">
+          <div class="user-profile-avatar">A</div>
+          <span class="user-profile-name">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="page-header-title">
+          <h1>Property Analytics & Audit Reports</h1>
+          <p>Real-time occupancy performance, ADR metrics, RevPAR insights, and tax ledger audits.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" onclick="window.print()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Print Report</span>
+          </button>
+          <button class="btn btn-primary" onclick="exportDataAsCSV('executive_financial_audit.csv')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Export Full CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI METRIC CARDS -->
+      <div class="stats-grid stats-grid-3">
+        <div class="stat-card">
+          <div class="stat-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Total Realized Revenue</div>
+            <div class="stat-value" id="reportTotalRev" style="color: var(--emerald);">₹2,36,400</div>
+            <div class="stat-trend up"><span>+24.5% vs Previous Month</span></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Average Occupancy Rate</div>
+            <div class="stat-value" id="reportOccRate" style="color: var(--primary);">84%</div>
+            <div class="stat-trend up"><span>Above industry average (72%)</span></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Active Reservations</div>
+            <div class="stat-value" id="reportTotalBookings" style="color: var(--gold);">6</div>
+            <div class="stat-trend neutral"><span>0 Cancellations this week</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THREE CORE REPORT MODULES -->
+      <div class="reports-modules-grid">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span style="font-size: 2rem;">📊</span>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 12px 0 6px;">Reservation & Stay Ledger</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Complete breakdown of check-ins, VIP stays, lengths of stay, and room yield metrics.</p>
+          </div>
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="exportDataAsCSV('reservations_stay_report.csv')">Download Stay Ledger</button>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span style="font-size: 2rem;">👥</span>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 12px 0 6px;">Guest Lifetime Value (LTV)</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Guest loyalty tier audit, VIP expenditure ranking, repeat guest ratio, and contact records.</p>
+          </div>
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="exportDataAsCSV('guest_ltv_report.csv')">Download Guest CRM Report</button>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span style="font-size: 2rem;">🛏️</span>
+            <h3 style="font-size: 1.15rem; font-weight: 700; margin: 12px 0 6px;">Suite Occupancy & Yield</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">Occupancy breakdown by floor, cleaning turnaround times, and maintenance downtime analysis.</p>
+          </div>
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="showToast('Yield Report Ready', 'Room yield summary calculated.', 'info')">Generate Yield Analysis</button>
+        </div>
+      </div>
+
+      <!-- VISUAL ANALYTICS CHARTS SECTION -->
+      <div class="reports-charts-split">
+        <!-- Left: Monthly Revenue Trend Bar Chart -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Fiscal Revenue Trends (2026)</h2>
+              <p class="card-subtitle">Monthly audited collections across all suites</p>
+            </div>
+            <select class="select-filter">
+              <option>FY 2026 - Current Year</option>
+              <option>FY 2025 - Historical</option>
+            </select>
+          </div>
+
+          <div style="height: 260px; display: flex; align-items: flex-end; justify-content: space-around; gap: 16px; padding: 20px 10px 0; border-bottom: 2px solid var(--border-color);">
+            <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <span style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px">₹1.8L</span>
+              <div style="width:48px; height:50%; background:var(--primary); border-radius:6px 6px 0 0; opacity:0.85;"></div>
+              <span style="font-size:0.8rem; font-weight:600; margin-top:8px">May</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <span style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px">₹2.4L</span>
+              <div style="width:48px; height:68%; background:var(--primary); border-radius:6px 6px 0 0; opacity:0.85;"></div>
+              <span style="font-size:0.8rem; font-weight:600; margin-top:8px">Jun</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <span style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px">₹2.1L</span>
+              <div style="width:48px; height:60%; background:var(--primary); border-radius:6px 6px 0 0; opacity:0.85;"></div>
+              <span style="font-size:0.8rem; font-weight:600; margin-top:8px">Jul</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <span style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px">₹3.1L</span>
+              <div style="width:48px; height:85%; background:var(--primary); border-radius:6px 6px 0 0; opacity:0.85;"></div>
+              <span style="font-size:0.8rem; font-weight:600; margin-top:8px">Aug</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <span style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px">₹3.5L</span>
+              <div style="width:48px; height:94%; background:var(--primary-gradient); border-radius:6px 6px 0 0; box-shadow:0 4px 12px rgba(37,99,235,0.35);"></div>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--primary); margin-top:8px">Sep</span>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;">
+              <span style="font-size:0.75rem; color:var(--text-muted); margin-bottom:6px">₹2.8L</span>
+              <div style="width:48px; height:78%; background:var(--gold-gradient); border-radius:6px 6px 0 0; box-shadow:0 4px 12px rgba(217,119,6,0.35);"></div>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--gold); margin-top:8px">Oct (Current)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Revenue by Category & Channel Breakdown -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Yield by Category</h2>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                <span>Presidential Sky Villas</span>
+                <strong>48%</strong>
+              </div>
+              <div style="height:8px; background:var(--bg-subtle); border-radius:var(--radius-full); overflow:hidden;">
+                <div style="width:48%; height:100%; background:var(--primary);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                <span>Royal Penthouses</span>
+                <strong>28%</strong>
+              </div>
+              <div style="height:8px; background:var(--bg-subtle); border-radius:var(--radius-full); overflow:hidden;">
+                <div style="width:28%; height:100%; background:var(--gold);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                <span>Executive Suites</span>
+                <strong>16%</strong>
+              </div>
+              <div style="height:8px; background:var(--bg-subtle); border-radius:var(--radius-full); overflow:hidden;">
+                <div style="width:16%; height:100%; background:var(--emerald);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                <span>Deluxe Rooms</span>
+                <strong>8%</strong>
+              </div>
+              <div style="height:8px; background:var(--bg-subtle); border-radius:var(--radius-full); overflow:hidden;">
+                <div style="width:8%; height:100%; background:var(--sky);"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--border-color);">
+            <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">Direct vs OTA Bookings</div>
+            <div style="display: flex; gap: 8px; font-size: 0.8rem; color: var(--text-muted);">
+              <span>Direct Concierge: <strong>62%</strong></span> •
+              <span>Booking.com: <strong>24%</strong></span> •
+              <span>Agoda: <strong>14%</strong></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js?v=2.5"></script>
+</body>
+</html>

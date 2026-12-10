@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Portal & User Panel | Grand Royale Palace & Luxury Resort</title>
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏨</text></svg>">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR NAVIGATION FOR GUEST -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <div class="brand-title">Grand Royale</div>
+        <div class="brand-subtitle">Guest Experience Portal</div>
+      </div>
+    </div>
+
+    <!-- Active Guest Mini Identity Card -->
+    <div style="padding: 16px 20px 8px;">
+      <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: var(--radius-md); padding: 12px; display: flex; align-items: center; gap: 12px;">
+        <div id="sidebarGuestAvatar" style="width: 42px; height: 42px; border-radius: 50%; background: var(--gold-gradient); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; box-shadow: var(--shadow-sm); flex-shrink: 0;">
+          SR
+        </div>
+        <div style="overflow: hidden; flex: 1;">
+          <div id="sidebarGuestName" style="font-weight: 700; color: #fff; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Dr. Sunita Rao</div>
+          <div style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+            <span id="sidebarGuestTier" class="badge" style="background: rgba(217, 119, 6, 0.3); color: #fbbf24; font-size: 0.7rem; padding: 2px 6px;">VIP Platinum</span>
+            <span id="sidebarGuestRoom" style="font-size: 0.72rem; color: #94a3b8;">Suite 301</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Explore & Reserve</div>
+      <a href="#hotel-info" class="nav-link active" onclick="switchGuestTab('hotel-info', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18"/><path d="M19 21v-4"/><path d="M19 17a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v4"/><path d="M10 9h4"/><path d="M12 7v4"/><path d="M3 10l9-7 9 7v11H3z"/></svg>
+        <span>Hotel Information</span>
+      </a>
+
+      <a href="#book" class="nav-link" onclick="switchGuestTab('book', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+        <span>Book Room / Suites</span>
+        <span class="nav-badge" style="background: var(--gold); color: #fff;">Book Now</span>
+      </a>
+
+      <a href="#facilities" class="nav-link" onclick="switchGuestTab('facilities', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12h20"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6"/><path d="M4 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Hotel Facilities</span>
+        <span class="nav-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">5-Star</span>
+      </a>
+
+      <a href="#feedbacks" class="nav-link" onclick="switchGuestTab('feedbacks', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Hotel Feedbacks</span>
+        <span class="nav-badge" style="background: rgba(251, 191, 36, 0.2); color: #fbbf24;">4.9 ★</span>
+      </a>
+
+      <a href="#offers" class="nav-link" onclick="switchGuestTab('offers', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Offers & Packages</span>
+        <span class="nav-badge" style="background: rgba(239, 68, 68, 0.2); color: #f87171;">Save 25%</span>
+      </a>
+
+      <div class="nav-section-title">My Account & Inquiries</div>
+      <a href="#bookings" class="nav-link" onclick="switchGuestTab('bookings', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+        <span>My Bookings</span>
+        <span class="nav-badge" id="sidebarGuestBookingsCount">0</span>
+      </a>
+
+      <a href="#contact" class="nav-link" onclick="switchGuestTab('contact', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Contact & Concierge</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary btn-full" onclick="openUserAuthModal()" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; font-size: 0.85rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Switch / New User</span>
+      </button>
+
+      <button type="button" class="btn-sidebar-logout" onclick="handleUserLogout()" style="width: 100%; border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer; text-align: left; background: transparent; color: #ef4444; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.85rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Sign Out from User Panel</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN GUEST VIEWPORT -->
+  <main class="main">
+    <!-- STICKY TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-menu-toggle" onclick="toggleSidebar()" aria-label="Toggle Navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="22" height="22"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+        </button>
+        <div class="topbar-clock">
+          <span class="status-dot"></span>
+          <span id="liveClock">Loading Clock...</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Logged In User Pill Indicator -->
+        <div id="topbarUserPill" style="display: flex; align-items: center; gap: 8px; background: var(--bg-surface); border: 1px solid var(--border-color); padding: 5px 12px; border-radius: var(--radius-sm);">
+          <div style="width: 26px; height: 26px; border-radius: 50%; background: var(--gold-gradient); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.78rem;" id="topbarUserAvatar">
+            U
+          </div>
+          <div style="line-height: 1.2;">
+            <div style="font-weight: 700; font-size: 0.85rem;" id="topbarUserName">Distinguished Guest</div>
+            <div style="font-size: 0.7rem; color: var(--gold);" id="topbarUserTier">VIP Platinum Member</div>
+          </div>
+        </div>
+
+        <!-- Book Suite Quick Action Button -->
+        <button class="btn btn-primary btn-sm" onclick="switchGuestTab('book')" style="display: flex; align-items: center; gap: 6px; font-weight: 700; background: var(--gold-gradient); border-color: var(--gold); box-shadow: var(--shadow-sm);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+          <span>Book Room / Suite</span>
+        </button>
+
+        <!-- Switch / New User Login Modal Trigger -->
+        <button class="btn btn-secondary btn-sm" onclick="openUserAuthModal()" style="display: flex; align-items: center; gap: 6px;" title="Sign in as another user or register a new user">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <span>User Login / Register</span>
+        </button>
+
+        <!-- Sign Out Button -->
+        <button class="btn btn-secondary btn-sm" onclick="handleUserLogout()" style="display: flex; align-items: center; gap: 6px; color: #ef4444;" title="Sign out of guest portal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="btn-icon" onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="content">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: MY STAY & OVERVIEW -->
+      <!-- =================================================================== -->
+      <div id="tab-overview" class="guest-tab-pane" style="display: none;">
+        <!-- Hero Banner -->
+        <div class="guest-hero-banner">
+          <div class="guest-hero-content">
+            <span class="guest-tier-pill" id="heroTierPill">
+              ★ VIP Platinum Elite Member
+            </span>
+            <h1 class="guest-hero-title" id="heroGreeting">Welcome back, Dr. Sunita Rao</h1>
+            <p class="guest-hero-subtitle" id="heroSubtitle">
+              We are honored to host you at Grand Royale Palace. Your private butler Jeeves is standing by for your bespoke itinerary, dining, and spa requests.
+            </p>
+            <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+              <button class="btn btn-primary btn-sm" onclick="switchGuestTab('book')" style="display: flex; align-items: center; gap: 6px; background: var(--gold-gradient); border-color: var(--gold); font-weight: 700;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+                <span>🛏️ Book Room / Reserve Suite</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="switchGuestTab('hotel-info')" style="display: flex; align-items: center; gap: 6px;">
+                <span>🏨 Hotel Information & Amenities</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid: Left Active Stay & Smart Key, Right Quick Actions & Room Info -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 24px;">
+          <!-- Digital Smart Key & Room Hub -->
+          <div class="digital-key-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <span class="badge" id="overviewActiveBadge" style="background: rgba(5, 150, 105, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3);">
+                  ● ACTIVE STAY VERIFIED
+                </span>
+                <h3 style="font-family: var(--font-heading); font-size: 1.6rem; margin-top: 8px;" id="overviewRoomNumber">
+                  Suite 301
+                </h3>
+                <p style="color: #94a3b8; font-size: 0.9rem;" id="overviewRoomType">Presidential Sky Villa • Floor 3</p>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em;">Reservation</div>
+                <div style="font-weight: 700; color: #fbbf24; font-size: 1.1rem;" id="overviewBookingId">#B-1004</div>
+              </div>
+            </div>
+
+            <!-- Touch NFC Digital Key Zone -->
+            <div class="nfc-touch-zone" id="nfcZone" onclick="handleNfcUnlock()" title="Click or Tap to Unlock Room Door">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" width="40" height="40">
+                <path d="M21 2l-2 2m-14 14l-2 2m16-16a9 9 0 0 0-12.73 0m0 12.73a9 9 0 0 0 12.73 0M7.76 7.76a4 4 0 0 0 0 5.66m5.66-5.66a4 4 0 0 1 0 5.66" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div style="text-align: center; margin-top: 4px;">
+              <div id="nfcStatusText" style="font-weight: 700; color: #fbbf24; font-size: 0.95rem;">
+                Tap to Unlock Door
+              </div>
+              <div style="font-size: 0.78rem; color: #94a3b8;">Encrypted NFC Digital Suite Key</div>
+            </div>
+
+            <!-- Stay Timing Progress -->
+            <div style="margin-top: 20px; background: rgba(255, 255, 255, 0.04); border-radius: var(--radius-md); padding: 12px; display: flex; justify-content: space-between; font-size: 0.85rem;">
+              <div>
+                <span style="color: #94a3b8; font-size: 0.75rem; display: block;">CHECK-IN</span>
+                <strong id="overviewCheckIn">04 Oct 2026</strong>
+              </div>
+              <div style="text-align: center;">
+                <span style="color: #94a3b8; font-size: 0.75rem; display: block;">DURATION</span>
+                <strong id="overviewNights">5 Nights</strong>
+              </div>
+              <div style="text-align: right;">
+                <span style="color: #94a3b8; font-size: 0.75rem; display: block;">CHECK-OUT</span>
+                <strong id="overviewCheckOut">09 Oct 2026</strong>
+              </div>
+            </div>
+
+            <!-- Smart Controls Grid -->
+            <div style="margin-top: 20px;">
+              <div style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8;">
+                Suite Smart Ambiance
+              </div>
+              <div class="smart-controls-grid">
+                <button class="smart-control-btn active" id="btnTempControl" onclick="adjustSuiteTemp()">
+                  <span style="font-size: 1.3rem;">❄️</span>
+                  <span id="tempLabel">AC 21°C</span>
+                </button>
+                <button class="smart-control-btn" id="btnMoodLights" onclick="cycleMoodLight()">
+                  <span style="font-size: 1.3rem;">💡</span>
+                  <span id="moodLightLabel">Gold Ambience</span>
+                </button>
+                <button class="smart-control-btn" onclick="copyWifiPassword()">
+                  <span style="font-size: 1.3rem;">📶</span>
+                  <span>Wi-Fi Access</span>
+                </button>
+                <button class="smart-control-btn" id="btnDnd" onclick="toggleDnd()">
+                  <span style="font-size: 1.3rem;" id="dndIcon">🔕</span>
+                  <span id="dndLabel">DND Mode</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Quick Action Cards & Concierge Desk -->
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <!-- VIP Perks & Concierge Direct Box -->
+            <div class="card" style="border-left: 4px solid var(--gold);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h4 style="font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                  <span>🛎️</span> 24/7 Dedicated Concierge & Butler
+                </h4>
+                <span class="badge badge-success">Online & Available</span>
+              </div>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+                Need luggage collection, champagne replenishment, private island transfers, or theater tickets? Press below for instant dispatch.
+              </p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="btn btn-secondary btn-sm" onclick="quickRequest('Housekeeping Turndown', 'Fresh Egyptian cotton linens and evening turndown')">
+                  🧹 Turndown Service
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="quickRequest('Extra Feather Pillows', '2 additional soft hypoallergenic feather pillows')">
+                  🛏️ Extra Pillows
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="switchGuestTab('services')">
+                  🍽️ Order In-Room Dining
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="quickRequest('Airport Luxury Mercedes', 'Chauffeur driven airport transfer')">
+                  🚗 Airport Transfer
+                </button>
+              </div>
+            </div>
+
+            <!-- Stats Grid for Active Guest -->
+            <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 0;">
+              <div class="stat-card">
+                <div class="stat-label">Total Stays Completed</div>
+                <div class="stat-value" id="statGuestStays">8 Stays</div>
+                <div class="stat-trend trend-up">★ Verified Elite Guest</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Royale Rewards Points</div>
+                <div class="stat-value" style="color: var(--gold);" id="statGuestPoints">3,850 pts</div>
+                <div class="stat-trend" style="color: var(--text-muted);">Worth ₹3,850 in billing</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Total Lifetime Spend</div>
+                <div class="stat-value" id="statGuestSpent">₹2,42,000</div>
+                <div class="stat-trend trend-up">Tier Sovereign Target</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Pending Folio Balance</div>
+                <div class="stat-value" style="color: var(--emerald);" id="statGuestBalance">₹0.00</div>
+                <div class="stat-trend">All bills settled</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Reservations Mini Table -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">My Recent Reservations</h3>
+              <p class="card-subtitle">Active, upcoming, and past stays at Grand Royale</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="switchGuestTab('book')">
+              + Reserve Another Suite
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Suite / Room</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>Total Amount</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="overviewBookingsTableBody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB: HOTEL INFORMATION & RESORT DIRECTORY -->
+      <!-- =================================================================== -->
+      <!-- =================================================================== -->
+      <!-- TAB: HOTEL INFORMATION & RESORT DIRECTORY (DEFAULT ACTIVE) -->
+      <!-- =================================================================== -->
+      <div id="tab-hotel-info" class="guest-tab-pane" style="display: block;">
+        <!-- Hotel Hero Showcase -->
+        <div class="guest-hero-banner" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=80') center/cover; padding: 48px 36px 56px;">
+          <div class="guest-hero-content" style="max-width: 900px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+              <span class="guest-tier-pill">★ ★ ★ ★ ★ Forbes 5-Star Certified Luxury Resort</span>
+              <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3);">🏛️ Heritage Landmark Est. 1928</span>
+              <span class="badge" style="background: rgba(251, 191, 36, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3);">⭐ 4.9 / 5.0 Guest Rating</span>
+              <span class="badge" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3);">🌊 Marine Drive Promenade, Mumbai</span>
+            </div>
+            <h1 class="guest-hero-title" style="font-size: 2.6rem; line-height: 1.15; margin-bottom: 12px;">Grand Royale Palace & Luxury Resort</h1>
+            <p class="guest-hero-subtitle" style="font-size: 1.05rem; line-height: 1.6; max-width: 780px;">
+              Rising majestically along Mumbai's celebrated Marine Drive, Grand Royale blends timeless neoclassical royalty with bespoke contemporary indulgence. Home to 48 opulent designer ocean-view suites, Michelin-caliber gastronomy, Jiva Ayurvedic spa, and private 24/7 butler service.
+            </p>
+            <div style="display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="switchGuestTab('book')" style="display: flex; align-items: center; gap: 8px; background: var(--gold-gradient); border-color: var(--gold); font-weight: 700; padding: 10px 20px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+                <span>Book Room / Suites Now →</span>
+              </button>
+              <button class="btn btn-secondary" onclick="switchGuestTab('facilities')" style="display: flex; align-items: center; gap: 8px; padding: 10px 18px;">
+                <span>🏊 Hotel Facilities (9)</span>
+              </button>
+              <button class="btn btn-secondary" onclick="switchGuestTab('feedbacks')" style="display: flex; align-items: center; gap: 8px; padding: 10px 18px;">
+                <span>⭐ Hotel Feedbacks (4.9★)</span>
+              </button>
+              <button class="btn btn-secondary" onclick="switchGuestTab('offers')" style="display: flex; align-items: center; gap: 8px; padding: 10px 18px;">
+                <span>🎁 Special Offers & Packages</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK ROOM AVAILABILITY & LIVE BOOKING BAR -->
+        <div class="quick-booking-bar">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+            <div style="font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; font-family: var(--font-heading);">
+              <span style="font-size: 1.3rem;">📅</span> Check Live Suite Availability & Book Room
+            </div>
+            <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; font-weight: 700;">● Best Rate Guarantee • Instant Booking Confirmation</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: flex-end;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="quickCheckIn" style="font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;">Check-In Date</label>
+              <input type="date" id="quickCheckIn" style="padding: 10px 12px; font-weight: 600; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); width: 100%;">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="quickCheckOut" style="font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;">Check-Out Date</label>
+              <input type="date" id="quickCheckOut" style="padding: 10px 12px; font-weight: 600; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); width: 100%;">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="quickGuests" style="font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;">Guests</label>
+              <select id="quickGuests" style="padding: 10px 12px; font-weight: 600; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); width: 100%;">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4+ Guests (Sky Villas)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="quickSuiteType" style="font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em;">Suite Category</label>
+              <select id="quickSuiteType" style="padding: 10px 12px; font-weight: 600; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); width: 100%;">
+                <option value="all">All Available Suites</option>
+                <option value="Villa">Presidential Sky Villas</option>
+                <option value="Penthouse">Royal Penthouses</option>
+                <option value="Ocean">Marine Ocean Suites</option>
+                <option value="Executive">Executive Suites</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn btn-primary btn-full" onclick="handleQuickBarSearch()" style="height: 42px; background: var(--gold-gradient); border-color: var(--gold); font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--shadow-sm); border-radius: var(--radius-sm);">
+                <span>Find & Book Room →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Property Fast Facts Grid -->
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 24px;">
+          <div class="stat-card">
+            <div class="stat-label">CHECK-IN TIME</div>
+            <div class="stat-value" style="font-size: 1.5rem; color: var(--gold);">14:00 (2 PM)</div>
+            <div class="stat-trend trend-up">Early arrival on request</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">CHECK-OUT TIME</div>
+            <div class="stat-value" style="font-size: 1.5rem; color: var(--gold);">11:00 (11 AM)</div>
+            <div class="stat-trend trend-up">Late 2 PM for VIP tiers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">FRONT DESK & BUTLER</div>
+            <div class="stat-value" style="font-size: 1.5rem; color: var(--emerald);">24/7 Active</div>
+            <div class="stat-trend">Dial Ext 0 or 9 from suite</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">COMPLIMENTARY WI-FI</div>
+            <div class="stat-value" style="font-size: 1.25rem;">1 Gbps Fiber</div>
+            <div class="stat-trend">GrandRoyale_Guest</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">SUITES & RESIDENCES</div>
+            <div class="stat-value" style="font-size: 1.5rem;">48 Suites</div>
+            <div class="stat-trend">4 Luxury Floors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">GST REGISTRATION</div>
+            <div class="stat-value" style="font-size: 1.05rem; font-family: monospace;">27AAACG1234F1Z8</div>
+            <div class="stat-trend">12% Luxury Hospitality GST</div>
+          </div>
+        </div>
+
+        <!-- Section: Heritage Story & Architectural Landmark -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: center;">
+            <div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;">
+                A Living Legacy of Grandeur
+              </div>
+              <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 12px; line-height: 1.25;">
+                A Century of Royal Indian Hospitality
+              </h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 14px;">
+                Conceived in 1928 as an aristocratic palace residence facing the Arabian Sea, Grand Royale Palace has hosted heads of state, international luminaries, and royalty for nearly a century.
+              </p>
+              <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">
+                Every archway, Italian marble floor, and hand-carved teak balustrade reflects neoclassical elegance infused with contemporary smart luxury. Our commitment: uncompromised privacy, intuitive personal butler care, and unforgettable sea-facing opulence.
+              </p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-sm" onclick="switchGuestTab('book')">
+                  Explore 48 Luxury Suites →
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="switchGuestTab('facilities')">
+                  View Resort Facilities →
+                </button>
+              </div>
+            </div>
+            <div style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md);">
+              <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Grand Royale Palace Architecture" style="width: 100%; height: 260px; object-fit: cover;">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Quick Explore Portals (Facilities, Feedbacks, Offers, Concierge) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 24px;">
+          <!-- Card 1: Facilities -->
+          <div class="card" style="border-top: 4px solid var(--primary); display: flex; flex-direction: column;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🏊‍♀️</div>
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Hotel Facilities</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; flex: 1;">
+              Discover our Arabian Sea infinity pool, Jiva Ayurvedic spa, 24/7 Technogym, private yacht charters, and seaside cabanas.
+            </p>
+            <button class="btn btn-secondary btn-sm btn-full" onclick="switchGuestTab('facilities')">
+              Explore 9 Facilities →
+            </button>
+          </div>
+
+          <!-- Card 2: Book Room -->
+          <div class="card" style="border-top: 4px solid var(--gold); display: flex; flex-direction: column;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">👑</div>
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Suites & Villas</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; flex: 1;">
+              Presidential Sky Villas, Royal Penthouses, and Ocean Suites featuring panoramic balconies, marble soaking tubs, and butler service.
+            </p>
+            <button class="btn btn-primary btn-sm btn-full" onclick="switchGuestTab('book')" style="background: var(--gold-gradient); border-color: var(--gold);">
+              Book a Suite →
+            </button>
+          </div>
+
+          <!-- Card 3: Feedbacks -->
+          <div class="card" style="border-top: 4px solid #f59e0b; display: flex; flex-direction: column;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">⭐</div>
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Hotel Feedbacks</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; flex: 1;">
+              Rated 4.9★ by verified guests. Read authentic guest reviews and share your own luxury stay impressions.
+            </p>
+            <button class="btn btn-secondary btn-sm btn-full" onclick="switchGuestTab('feedbacks')">
+              Read Reviews & Rate →
+            </button>
+          </div>
+
+          <!-- Card 4: Offers -->
+          <div class="card" style="border-top: 4px solid var(--rose); display: flex; flex-direction: column;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🎁</div>
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Special Offers</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; flex: 1;">
+              Curated romantic honeymoons, weekend getaways, and early bird discounts saving up to 35% on royal suites.
+            </p>
+            <button class="btn btn-secondary btn-sm btn-full" onclick="switchGuestTab('offers')">
+              View Packages & Save →
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Hotel Policies, Guidelines & Regulations -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Stay Policies & Guidelines</h3>
+              <p class="card-subtitle">Transparent standards ensuring comfort, security, and elegance for all distinguished guests</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div style="padding: 16px; background: var(--bg-subtle); border-radius: var(--radius-md); border-left: 3px solid var(--primary);">
+              <h4 style="font-weight: 700; margin-bottom: 6px; font-size: 0.95rem;">🪪 Photo Identification</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+                Per Ministry of Tourism guidelines, all staying guests must present valid government photo ID (Passport, Aadhaar, PAN or Driver's License) upon check-in.
+              </p>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-subtle); border-radius: var(--radius-md); border-left: 3px solid var(--emerald);">
+              <h4 style="font-weight: 700; margin-bottom: 6px; font-size: 0.95rem;">🔄 Flexible Cancellation</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+                Guaranteed reservations may be cancelled without penalty up to 48 hours prior to check-in (14:00 hotel local time). Free date changes available.
+              </p>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-subtle); border-radius: var(--radius-md); border-left: 3px solid var(--gold);">
+              <h4 style="font-weight: 700; margin-bottom: 6px; font-size: 0.95rem;">🐾 Pet-Friendly Luxury</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+                Well-mannered companion pets under 12 kg are welcome in our Garden Wing Suites. Includes luxury pet bedding, organic treats, and walking service.
+              </p>
+            </div>
+
+            <div style="padding: 16px; background: var(--bg-subtle); border-radius: var(--radius-md); border-left: 3px solid var(--danger);">
+              <h4 style="font-weight: 700; margin-bottom: 6px; font-size: 0.95rem;">🚭 Smoke-Free Sanctuary</h4>
+              <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+                All indoor guest suites, corridors, and lounges are strictly 100% smoke-free. Designated outdoor garden pavilions are provided for guests.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Hotel Contact & Concierge Dispatch Directory -->
+        <div class="card" style="border: 1px solid var(--gold);">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Hotel Directory & Direct Concierge Contacts</h3>
+              <p class="card-subtitle">Immediate assistance for room bookings, transfers, restaurant reservations, and bespoke requests</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+            <div>
+              <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 8px;">📍 Physical Location & Address</div>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5;">
+                Grand Royale Palace & Resort<br>
+                Marine Drive & Boulevard 10, Nariman Point<br>
+                Mumbai 400001, Maharashtra, India
+              </p>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">
+                <strong>Airport Proximity:</strong> Chhatrapati Shivaji Maharaj Intl Airport (BOM) — 24 km (~45 minutes via Coastal Road).
+              </div>
+            </div>
+
+            <div>
+              <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 8px;">📞 Direct Extensions & Lines</div>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem;">
+                <li><strong>Front Desk:</strong> +91 22 8899 7700 (Ext 0)</li>
+                <li><strong>Head Concierge:</strong> +91 22 8899 7701 (Ext 9)</li>
+                <li><strong>Room Reservations:</strong> +91 22 8899 7705</li>
+                <li><strong>Chauffeur & Fleet:</strong> +91 22 8899 7702</li>
+                <li><strong>Emergency / Doctor:</strong> +91 22 8899 7799</li>
+                <li><strong>Email:</strong> concierge@grandroyale.com</li>
+              </ul>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center;">
+              <button class="btn btn-primary" onclick="openAddRoomModal()" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--gold-gradient); border-color: var(--gold); padding: 12px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>+ Add Room & Reserve Stay Now</span>
+              </button>
+              <button class="btn btn-secondary" onclick="quickRequest('Concierge Callback', 'Guest requested priority concierge phone assistance')" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span>🛎️ Request Instant Concierge Callback</span>
+              </button>
+              <button class="btn btn-secondary" onclick="switchGuestTab('book')" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span>🏨 Browse All 48 Available Suites</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: EXPLORE & RESERVE SUITES (BOOKING ENGINE) -->
+      <!-- =================================================================== -->
+      <div id="tab-book" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Explore & Reserve Suites</h1>
+            <p class="page-subtitle">Experience 5-star ocean-view residences, penthouse retreats, and royal sky villas.</p>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="card" style="margin-bottom: 24px; padding: 20px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: flex-end;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="bookCheckIn">Check-In Date</label>
+              <input type="date" id="bookCheckIn" onchange="calculateBookingEstimate()">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="bookCheckOut">Check-Out Date</label>
+              <input type="date" id="bookCheckOut" onchange="calculateBookingEstimate()">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="bookGuests">Guests</label>
+              <select id="bookGuests" onchange="filterSuitesCatalog()">
+                <option value="all">Any Capacity</option>
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4+ Guests (Sky Villas)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="suiteFilter">Suite Category</label>
+              <select id="suiteFilter" onchange="filterSuitesCatalog()">
+                <option value="all">All Suites & Villas</option>
+                <option value="Villa">Sky Villas</option>
+                <option value="Penthouse">Penthouses</option>
+                <option value="Ocean">Ocean Suites</option>
+                <option value="Executive">Executive Suites</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Cards Catalog Grid -->
+        <div id="suitesCatalogGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px;">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB: HOTEL FACILITIES ("hotel facality") -->
+      <!-- =================================================================== -->
+      <div id="tab-facilities" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Hotel Facilities & Exclusive Amenities</h1>
+            <p class="page-subtitle">Curated world-class wellness, leisure, recreational, and concierge privileges available to distinguished guests.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddRoomModal()" style="display: flex; align-items: center; gap: 8px; background: var(--gold-gradient); border-color: var(--gold);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>+ Book Room to Experience</span>
+          </button>
+        </div>
+
+        <!-- Filter pills for facilities -->
+        <div style="display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 6px;">
+          <button class="btn btn-secondary btn-sm active" onclick="filterFacilities('all', this)">All Facilities (9)</button>
+          <button class="btn btn-secondary btn-sm" onclick="filterFacilities('wellness', this)">Wellness & Spa</button>
+          <button class="btn btn-secondary btn-sm" onclick="filterFacilities('recreation', this)">Pools & Leisure</button>
+          <button class="btn btn-secondary btn-sm" onclick="filterFacilities('dining', this)">Gastronomy & Lounges</button>
+          <button class="btn btn-secondary btn-sm" onclick="filterFacilities('concierge', this)">Fleet & Banquets</button>
+        </div>
+
+        <!-- Facilities Grid -->
+        <div id="facilitiesContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px;">
+          <!-- Facility 1: Infinity Pool -->
+          <div class="facility-card" data-category="recreation">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=80" alt="Arabian Sea Infinity Pool">
+              <span class="facility-hours-badge">06:00 – 22:00</span>
+              <span class="facility-category-pill">Recreation</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Arabian Sea Infinity Pool & Jacuzzi</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Heated multi-tier infinity pool overlooking the Arabian Sea sunset. Includes luxury daybed loungers, heated whirlpool spa, and poolside cocktail service.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 2nd Floor Ocean Deck</span>
+                <span class="badge badge-success">Complimentary</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 2: Jiva Spa -->
+          <div class="facility-card" data-category="wellness">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80" alt="Jiva Royal Ayurvedic Spa">
+              <span class="facility-hours-badge">08:00 – 21:00</span>
+              <span class="facility-category-pill">Wellness</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Jiva Royal Ayurvedic Spa Sanctuary</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Authentic Kerala panchakarma therapy pavilions, Himalayan pink salt sauna, cedarwood aroma steam chambers, and private couples massage sanctuaries.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 Lower Promenade Wing</span>
+                <button class="btn btn-secondary btn-sm" onclick="openAddRoomModal()">Book Treatment</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 3: Technogym Fitness -->
+          <div class="facility-card" data-category="wellness">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80" alt="Technogym Fitness Studio">
+              <span class="facility-hours-badge">24 Hours Open</span>
+              <span class="facility-category-pill">Fitness</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Technogym 24/7 Panoramic Fitness Club</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Top-of-the-line Artis cardio & strength equipment with interactive displays, ocean-facing yoga deck, detox cold-pressed juice bar, and certified resident trainers.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 1st Floor East Atrium</span>
+                <span class="badge badge-success">Complimentary</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 4: The Palm Court Dining -->
+          <div class="facility-card" data-category="dining">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=80" alt="The Palm Court Dining">
+              <span class="facility-hours-badge">07:00 – 23:30</span>
+              <span class="facility-category-pill">Gastronomy</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">The Palm Court & Champagne Brunch</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                All-day royal dining offering artisanal buffets, authentic Awadhi dum biryanis, and afternoon English high tea accompanied by live classical harp recitals.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 Lobby Level</span>
+                <button class="btn btn-secondary btn-sm" onclick="switchGuestTab('book')">Reserve Table</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 5: Sapphire Sky Lounge -->
+          <div class="facility-card" data-category="dining">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80" alt="Sapphire Sky Lounge">
+              <span class="facility-hours-badge">17:00 – 01:30</span>
+              <span class="facility-category-pill">Nightlife & Wine</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Sapphire Rooftop Sky Lounge & Cellar</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Perched on the 4th floor with 360-degree Arabian Sea sunset panoramas. Curates 350+ Grand Cru vintages, 24K gold cocktails, and Mediterranean tapas.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 4th Floor Sky Terrace</span>
+                <span class="badge" style="background: rgba(251,191,36,0.2); color: #fbbf24;">VIP Sommelier</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 6: Seaside Cabanas -->
+          <div class="facility-card" data-category="recreation">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1507525428033-b2a604854504?auto=format&fit=crop&w=700&q=80" alt="Private Beach Cabanas">
+              <span class="facility-hours-badge">09:00 – 19:00</span>
+              <span class="facility-category-pill">Beach Club</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Private Seaside Cabana Club</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Exclusive oceanfront daybeds with private beach attendants, chilled misting showers, fresh tropical fruit platters, and Champagne sommelier service.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 Seafront Lawn</span>
+                <span class="badge badge-success">Guest Access</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 7: Luxury Fleet & Yacht -->
+          <div class="facility-card" data-category="concierge">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=700&q=80" alt="Mercedes Fleet & Yacht">
+              <span class="facility-hours-badge">On-Demand</span>
+              <span class="facility-category-pill">Mobility</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Chauffeur Mercedes Fleet & Yacht Charter</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Airport VIP transfers in Mercedes-Benz S-Class or Rolls-Royce Ghost. Private yacht charters departing directly from the Royal Bombay Yacht Club pier.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 Port Cochere</span>
+                <button class="btn btn-secondary btn-sm" onclick="quickRequest('Airport Mercedes Transfer', 'Chauffeur airport transfer dispatch')">Dispatch Car</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 8: Grand Ballroom -->
+          <div class="facility-card" data-category="concierge">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80" alt="Grand Imperial Ballroom">
+              <span class="facility-hours-badge">Events & Galas</span>
+              <span class="facility-category-pill">Banqueting</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">Grand Imperial Ballroom & Royal Banquets</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Host diplomatic summits, gala weddings, and global congresses for up to 500 guests with imported crystal chandeliers and bespoke banquet menus.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 Ground Floor Grand Wing</span>
+                <button class="btn btn-secondary btn-sm" onclick="switchGuestTab('contact')">Inquire Event</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facility 9: Valet & EV Station -->
+          <div class="facility-card" data-category="concierge">
+            <div class="facility-img-wrap">
+              <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=700&q=80" alt="Valet Parking & EV Charging">
+              <span class="facility-hours-badge">24/7 Service</span>
+              <span class="facility-category-pill">Parking</span>
+            </div>
+            <div style="padding: 18px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 6px;">24/7 Secured Valet & Fast EV Charging</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                Complimentary 24/7 underground valet parking with multi-protocol DC fast chargers (Tesla Supercharger & Type-2 CCS) and vehicle detailing.
+              </p>
+              <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.78rem; color: var(--gold); font-weight: 600;">📍 Hotel Portico & Garage</span>
+                <span class="badge badge-success">Complimentary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB: HOTEL FEEDBACKS ("hotel feedbacks") -->
+      <!-- =================================================================== -->
+      <div id="tab-feedbacks" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Hotel Feedbacks & Star Ratings</h1>
+            <p class="page-subtitle">Read authentic verified reviews from staying guests or share your own experience at Grand Royale Palace.</p>
+          </div>
+          <button class="btn btn-primary" onclick="document.getElementById('feedbackFormCard').scrollIntoView({ behavior: 'smooth' })" style="display: flex; align-items: center; gap: 8px; background: var(--gold-gradient); border-color: var(--gold);">
+            <span>✍️ Write a Review</span>
+          </button>
+        </div>
+
+        <!-- Overall Rating Summary Card -->
+        <div class="card" style="margin-bottom: 24px; padding: 24px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: center;">
+            <div style="text-align: center; border-right: 1px solid var(--border-color); padding-right: 20px;">
+              <div style="font-size: 3.5rem; font-weight: 800; font-family: var(--font-heading); color: var(--gold); line-height: 1;">4.9</div>
+              <div class="feedback-stars" style="font-size: 1.5rem; margin: 8px 0;">★★★★★</div>
+              <div style="font-weight: 700; font-size: 1rem; color: var(--text-main);">Forbes 5-Star Certified Luxury Resort</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Based on 380+ Verified Guest Stays</div>
+            </div>
+            <div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">Cleanliness & Hygiene</span>
+                <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 100%;"></div></div>
+                <span class="rating-bar-score">5.0 ★</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">Staff & Butler Service</span>
+                <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 98%;"></div></div>
+                <span class="rating-bar-score">4.9 ★</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">Suite Comfort & Luxury</span>
+                <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 100%;"></div></div>
+                <span class="rating-bar-score">5.0 ★</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">Gastronomy & Dining</span>
+                <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 98%;"></div></div>
+                <span class="rating-bar-score">4.9 ★</span>
+              </div>
+              <div class="rating-bar-row">
+                <span class="rating-bar-label">Location & Ocean Views</span>
+                <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 100%;"></div></div>
+                <span class="rating-bar-score">5.0 ★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Interactive Review Submission Form -->
+        <div class="card" id="feedbackFormCard" style="margin-bottom: 28px; border: 1px solid var(--gold);">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                <span>⭐</span> Share Your Hotel Feedback & Review
+              </h3>
+              <p class="card-subtitle">Anyone can post feedback about their room booking, dining, spa, or resort experience</p>
+            </div>
+          </div>
+
+          <form id="formSubmitFeedback" onsubmit="handleFeedbackSubmit(event)">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="fbGuestName">Your Name *</label>
+                <input type="text" id="fbGuestName" required placeholder="e.g. Ananya Sharma">
+              </div>
+              <div class="form-group">
+                <label for="fbGuestEmail">Email Address *</label>
+                <input type="email" id="fbGuestEmail" required placeholder="ananya@example.com">
+              </div>
+              <div class="form-group">
+                <label for="fbStayType">Suite / Stay Type</label>
+                <select id="fbStayType">
+                  <option value="Presidential Sky Villa">Presidential Sky Villa</option>
+                  <option value="Royal Penthouse">Royal Penthouse</option>
+                  <option value="Marine Ocean Suite" selected>Marine Ocean Suite</option>
+                  <option value="Executive Suite">Executive Suite</option>
+                  <option value="Dining & Lounge Visitor">Dining & Lounge Visitor</option>
+                  <option value="Jiva Spa Experience">Jiva Spa Experience</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Overall Star Rating *</label>
+                <div class="star-rating-picker" id="feedbackStarPicker">
+                  <span data-value="1" onclick="setFeedbackRating(1)">★</span>
+                  <span data-value="2" onclick="setFeedbackRating(2)">★</span>
+                  <span data-value="3" onclick="setFeedbackRating(3)">★</span>
+                  <span data-value="4" onclick="setFeedbackRating(4)">★</span>
+                  <span data-value="5" class="active" onclick="setFeedbackRating(5)">★</span>
+                </div>
+                <input type="hidden" id="fbRatingVal" value="5">
+                <span id="fbRatingLabel" style="margin-left: 12px; font-weight: 700; color: var(--gold); font-size: 0.95rem;">5 Stars - Exceptional Luxury</span>
+              </div>
+              <div class="form-group">
+                <label for="fbCategory">Review Category</label>
+                <select id="fbCategory">
+                  <option value="Room Stay & Suites" selected>Room Stay & Suites</option>
+                  <option value="Gastronomy & Dining">Gastronomy & Dining</option>
+                  <option value="Spa & Wellness">Spa & Wellness</option>
+                  <option value="Butler & Concierge Service">Butler & Concierge Service</option>
+                  <option value="Resort Facilities">Resort Facilities</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fbTitle">Review Title *</label>
+              <input type="text" id="fbTitle" required placeholder="e.g. An unforgettable 5-star oceanfront retreat!">
+            </div>
+
+            <div class="form-group">
+              <label for="fbComments">Detailed Feedback & Comments *</label>
+              <textarea id="fbComments" rows="3" required placeholder="Describe your experience with the suite, butler Jeeves, amenities, dining, and overall hospitality..."></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px;">
+              <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem;">
+                <input type="checkbox" id="fbRecommend" checked style="width: 18px; height: 18px;">
+                <span>I enthusiastically recommend Grand Royale Palace to fellow luxury travelers</span>
+              </label>
+              <button type="submit" class="btn btn-primary" style="background: var(--gold-gradient); border-color: var(--gold); font-weight: 700; padding: 10px 24px;">
+                Submit Hotel Feedback →
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section: Verified Guest Reviews Feed -->
+        <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 style="font-weight: 700; font-size: 1.2rem;">Verified Guest Experiences</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Real impressions from international travelers, dignitaries, and resort guests</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <select id="filterFeedbackCategory" onchange="filterFeedbackFeed()" style="padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-surface); font-size: 0.85rem;">
+              <option value="all">All Review Categories</option>
+              <option value="Room">Room Stay & Suites</option>
+              <option value="Gastronomy">Gastronomy & Dining</option>
+              <option value="Spa">Spa & Wellness</option>
+              <option value="Butler">Butler & Service</option>
+            </select>
+            <select id="filterFeedbackRating" onchange="filterFeedbackFeed()" style="padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-surface); font-size: 0.85rem;">
+              <option value="all">All Star Ratings</option>
+              <option value="5">5 Stars Only</option>
+              <option value="4">4 Stars & Above</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Feedbacks List Container -->
+        <div id="feedbacksContainer" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Dynamically populated from API -->
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB: OFFERS & PACKAGES ("and more") -->
+      <!-- =================================================================== -->
+      <div id="tab-offers" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Exclusive Offers & Curated Packages</h1>
+            <p class="page-subtitle">Indulge in special seasonal escapes, romantic honeymoon inclusions, and early booking savings up to 35%.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddRoomModal()" style="display: flex; align-items: center; gap: 8px; background: var(--gold-gradient); border-color: var(--gold);">
+            <span>+ Book Direct & Save</span>
+          </button>
+        </div>
+
+        <!-- 4 Curated Packages Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+          <!-- Offer 1: Honeymoon -->
+          <div class="offer-card">
+            <span class="offer-badge">Save 25% • Romantic Escape</span>
+            <div style="height: 190px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80" alt="Honeymoon Retreat" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 6px;">Romantic Honeymoon & Anniversary Retreat</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+                Designed for romance. Enjoy an opulent Ocean Suite, chilled bottle of Dom Pérignon Brut Champagne upon arrival, twin 60-min Ayurvedic couples massage, 4-course seaside candlelit dinner, and late 4 PM check-out.
+              </p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; margin-bottom: 20px;">
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Chilled Dom Pérignon Champagne</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> 60-Min Couples Ayurvedic Spa Ritual</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Candlelit Seaside 4-Course Dinner</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Guaranteed 4:00 PM Late Check-Out</li>
+              </ul>
+              <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Package Rate</span>
+                  <div class="offer-price-tag">₹38,000 <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">/ night</span></div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="bookOfferPackage('Romantic Honeymoon Retreat', 'Ocean Suite', 3)" style="background: var(--gold-gradient); border-color: var(--gold); font-weight: 700;">
+                  Book Package →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offer 2: Weekend Luxury -->
+          <div class="offer-card">
+            <span class="offer-badge" style="background: var(--primary-gradient);">Save 20% • Weekend Indulgence</span>
+            <div style="height: 190px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=700&q=80" alt="Weekend Indulgence" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 6px;">Royal Weekend Coastal Indulgence</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+                Elevate your weekend with 2 nights in an Executive Ocean Suite. Includes complimentary champagne buffet breakfast, afternoon high tea, airport Mercedes transfer, and complimentary minibar.
+              </p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; margin-bottom: 20px;">
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Daily Palm Court Champagne Breakfast</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Afternoon Royal English High Tea</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Mercedes-Benz Airport Transfer</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Fully Stocked Gourmet Minibar</li>
+              </ul>
+              <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Package Rate</span>
+                  <div class="offer-price-tag">₹22,000 <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">/ night</span></div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="bookOfferPackage('Weekend Royal Indulgence', 'Executive Suite', 2)" style="background: var(--gold-gradient); border-color: var(--gold); font-weight: 700;">
+                  Book Package →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offer 3: Early Bird Saver -->
+          <div class="offer-card">
+            <span class="offer-badge" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%);">Save 30% • Advance Saver</span>
+            <div style="height: 190px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80" alt="Early Bird Saver" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 6px;">Early Bird 30% Advance Privilege</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+                Plan ahead and save 30% across all Deluxe Suites and Royal Penthouses when booking 14+ days prior. Includes flexible cancellation up to 48 hours before check-in.
+              </p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; margin-bottom: 20px;">
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Guaranteed 30% Savings on Best Rate</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Free Cancellation up to 48 Hours</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> High-Floor Ocean View Guarantee</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Complimentary 1 Gbps Fiber Wi-Fi</li>
+              </ul>
+              <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">From Rate</span>
+                  <div class="offer-price-tag">₹18,500 <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">/ night</span></div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="bookOfferPackage('Early Bird 30% Advance', 'Ocean Suite', 3)" style="background: var(--gold-gradient); border-color: var(--gold); font-weight: 700;">
+                  Book Package →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Offer 4: Long Stay -->
+          <div class="offer-card">
+            <span class="offer-badge" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);">Save 35% • Extended Stay</span>
+            <div style="height: 190px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=700&q=80" alt="Sovereign Long Stay" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+              <h3 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 6px;">Sovereign Long Stay Privilege (5+ Nights)</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+                Experience residential luxury. For stays of 5 nights or more, receive daily ₹5,000 resort dining credit, complimentary daily laundry & pressing, and personal butler Jeeves.
+              </p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; margin-bottom: 20px;">
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Daily ₹5,000 Dining & Spa Credit</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Daily Laundry & Pressing Service</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Dedicated 24/7 Personal Butler</li>
+                <li style="display: flex; align-items: center; gap: 6px;"><span style="color: var(--emerald);">✓</span> Chauffeur Mercedes S-Class Transfers</li>
+              </ul>
+              <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">From Rate</span>
+                  <div class="offer-price-tag">₹16,000 <span style="font-size: 0.8rem; font-weight: 400; color: var(--text-muted);">/ night</span></div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="bookOfferPackage('Sovereign Long Stay Privilege', 'Sky Villa', 5)" style="background: var(--gold-gradient); border-color: var(--gold); font-weight: 700;">
+                  Book Package →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: MY BOOKINGS & RESERVATIONS -->
+      <!-- =================================================================== -->
+      <div id="tab-bookings" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Reservations & Stay History</h1>
+            <p class="page-subtitle">Track your upcoming check-ins, active stays, and download official itemized GST tax invoices.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchGuestTab('book')">
+            + Book New Stay
+          </button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div style="display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 6px;">
+          <button class="btn btn-secondary btn-sm active" id="btnFilterBookingsAll" onclick="filterGuestBookings('all', this)">
+            All Stays (<span id="countBookingsAll">0</span>)
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btnFilterBookingsActive" onclick="filterGuestBookings('Checked In', this)">
+            Active Stays (<span id="countBookingsActive">0</span>)
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btnFilterBookingsUpcoming" onclick="filterGuestBookings('Confirmed', this)">
+            Upcoming (<span id="countBookingsUpcoming">0</span>)
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btnFilterBookingsCompleted" onclick="filterGuestBookings('Checked Out', this)">
+            Completed (<span id="countBookingsCompleted">0</span>)
+          </button>
+        </div>
+
+        <!-- Detailed Bookings List -->
+        <div id="guestBookingsDetailedContainer" style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB: CONTACT & CONCIERGE -->
+      <!-- =================================================================== -->
+      <div id="tab-contact" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Contact Hotel & Concierge Services</h1>
+            <p class="page-subtitle">We are available 24/7 to assist with room reservations, airport transfers, dining tables, and bespoke luxury itineraries.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddRoomModal()" style="display: flex; align-items: center; gap: 8px; background: var(--gold-gradient); border-color: var(--gold);">
+            <span>+ Book a Room Now</span>
+          </button>
+        </div>
+
+        <!-- 3 Contact Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 24px;">
+          <div class="card" style="border-top: 4px solid var(--gold);">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🛎️</div>
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 4px;">Head Concierge & Butler</h3>
+            <div style="font-size: 0.8rem; color: var(--gold); font-weight: 600; margin-bottom: 12px;">Available 24 Hours • 7 Days a Week</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
+              Personalized restaurant reservations, private yacht sailing, theater tickets, and in-suite bespoke arrangements.
+            </p>
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-main);">
+              📞 +91 22 8899 7701 <span style="font-size: 0.75rem; color: var(--text-muted);">(Ext 9)</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--primary); margin-top: 4px;">
+              ✉️ concierge@grandroyale.com
+            </div>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--primary);">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🏨</div>
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 4px;">Direct Room Reservations</h3>
+            <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600; margin-bottom: 12px;">Best Rate Guarantee Desk</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
+              Inquire about luxury suites, wedding banquets, corporate rates, and extended residence stays with bespoke terms.
+            </p>
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-main);">
+              📞 +91 22 8899 7705
+            </div>
+            <div style="font-size: 0.85rem; color: var(--primary); margin-top: 4px;">
+              ✉️ reservations@grandroyale.com
+            </div>
+          </div>
+
+          <div class="card" style="border-top: 4px solid var(--emerald);">
+            <div style="font-size: 2rem; margin-bottom: 8px;">💬</div>
+            <h3 style="font-weight: 700; font-size: 1.15rem; margin-bottom: 4px;">WhatsApp Priority Desk</h3>
+            <div style="font-size: 0.8rem; color: var(--emerald); font-weight: 600; margin-bottom: 12px;">Instant Mobile Assistance</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
+              Chat directly with our guest experience desk on WhatsApp for instant check-in assistance or questions.
+            </p>
+            <div style="font-size: 0.9rem; font-weight: 700; color: #10b981;">
+              💬 +91 98765 43210
+            </div>
+            <div style="margin-top: 10px;">
+              <a href="https://wa.me/919876543210?text=Hello%20Grand%20Royale%20Palace%20Concierge" target="_blank" class="btn btn-secondary btn-sm" style="color: #10b981; border-color: rgba(16,185,129,0.3);">
+                Open WhatsApp Chat →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Interactive Direct Inquiry Form & Location -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 24px;">
+          <!-- Inquiry Form -->
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 6px;">Send a Direct Concierge Inquiry</h3>
+            <p class="card-subtitle" style="margin-bottom: 18px;">Submit your question or callback request and our front office will respond within 15 minutes</p>
+
+            <form onsubmit="handleConciergeInquirySubmit(event)">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="ciName">Full Name *</label>
+                  <input type="text" id="ciName" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                  <label for="ciEmail">Email Address *</label>
+                  <input type="email" id="ciEmail" required placeholder="your.email@example.com">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="ciPhone">Phone Number *</label>
+                  <input type="tel" id="ciPhone" required placeholder="+91 98765 00000">
+                </div>
+                <div class="form-group">
+                  <label for="ciTopic">Inquiry Topic</label>
+                  <select id="ciTopic">
+                    <option value="Suite Booking Inquiry" selected>Suite Reservation & Rates</option>
+                    <option value="Airport Transfer Chauffeur">Airport Mercedes Transfer</option>
+                    <option value="Grand Ballroom & Weddings">Banquets, Weddings & Galas</option>
+                    <option value="Spa & Ayurvedic Rituals">Jiva Spa Booking</option>
+                    <option value="General Concierge Assistance">General Concierge Callback</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ciMessage">Message / Specific Requirements *</label>
+                <textarea id="ciMessage" rows="4" required placeholder="Let us know dates, number of guests, or special dietary / celebration requirements..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" style="background: var(--gold-gradient); border-color: var(--gold); font-weight: 700;">
+                Dispatch Inquiry to Head Concierge →
+              </button>
+            </form>
+          </div>
+
+          <!-- Location & Arrival Details -->
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom: 6px;">Palace Location & Arrival</h3>
+            <p class="card-subtitle" style="margin-bottom: 16px;">Located in the historic heart of South Mumbai overlooking the Arabian Sea</p>
+
+            <div style="border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 16px;">
+              <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80" alt="Marine Drive Location" style="width: 100%; height: 180px; object-fit: cover;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem;">
+              <div>
+                <strong>📍 Official Address:</strong><br>
+                <span style="color: var(--text-muted);">Grand Royale Palace & Luxury Resort, Marine Drive & Boulevard 10, Nariman Point, Mumbai 400001, Maharashtra, India.</span>
+              </div>
+              <div>
+                <strong>✈️ Airport Transfers:</strong><br>
+                <span style="color: var(--text-muted);">Chhatrapati Shivaji Maharaj International Airport (BOM) — 24 km (~45 mins via Coastal Road expressway). Mercedes S-Class transfers available.</span>
+              </div>
+              <div>
+                <strong>⚓ Yacht Harbor:</strong><br>
+                <span style="color: var(--text-muted);">Royal Bombay Yacht Club Pier & Gateway of India — 1.5 km (~5 mins). Sunset cruises departed daily.</span>
+              </div>
+              <div>
+                <strong>🚗 Valet Parking:</strong><br>
+                <span style="color: var(--text-muted);">Complimentary indoor secure valet parking with high-power EV superchargers.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: IN-ROOM DINING & CONCIERGE SERVICES -->
+      <!-- =================================================================== -->
+      <div id="tab-services" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">In-Room Dining & Concierge</h1>
+            <p class="page-subtitle">Bespoke 5-star culinary offerings, sommelier champagne, and private Ayurvedic spa rituals.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openCartModal()" id="headerCartBtn">
+            🛒 Room Order Cart (<span id="headerCartCount">0</span>)
+          </button>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="portal-switch-tabs" style="max-width: 640px; margin-bottom: 24px;">
+          <button class="portal-tab-btn active" onclick="switchServiceCategory('dining', this)">
+            🍷 Gourmet Dining
+          </button>
+          <button class="portal-tab-btn" onclick="switchServiceCategory('bar', this)">
+            🥂 Cellar & Bar
+          </button>
+          <button class="portal-tab-btn" onclick="switchServiceCategory('spa', this)">
+            💆 Spa & Wellness
+          </button>
+          <button class="portal-tab-btn" onclick="switchServiceCategory('concierge', this)">
+            🛎️ Concierge & Butler
+          </button>
+        </div>
+
+        <!-- Service Items Grid -->
+        <div id="serviceItemsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Live Service Orders Placed -->
+        <div class="card" style="margin-top: 32px;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">My Active Room Service & Concierge Orders</h3>
+              <p class="card-subtitle">Real-time status tracking for orders delivered to your suite</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="renderGuestOrders()">
+              🔄 Refresh Status
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order Ref</th>
+                  <th>Service / Dish</th>
+                  <th>Suite</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="guestServiceOrdersTableBody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 5: BILLING & INVOICES -->
+      <!-- =================================================================== -->
+      <div id="tab-billing" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Billing, Folio & Tax Invoices</h1>
+            <p class="page-subtitle">View transparent billing ledgers, download itemized GST receipts, and settle balances online.</p>
+          </div>
+        </div>
+
+        <!-- Financial Summary Banner -->
+        <div class="stats-grid stats-grid-3">
+          <div class="stat-card">
+            <div class="stat-label">Total Incurred Stays & Services</div>
+            <div class="stat-value" id="billingTotalIncurred">₹1,30,000</div>
+            <div class="stat-trend" style="color: var(--text-muted);">Current Active + Past Bookings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Amount Paid</div>
+            <div class="stat-value" style="color: var(--emerald);" id="billingTotalPaid">₹1,30,000</div>
+            <div class="stat-trend trend-up">All Advance & Cards Processed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Current Outstanding Balance</div>
+            <div class="stat-value" id="billingBalanceDue">₹0.00</div>
+            <div style="margin-top: 8px;">
+              <button class="btn btn-primary btn-sm btn-full" id="btnPayBalance" onclick="openSettleBillModal()" style="display: none;">
+                Pay Outstanding Balance Now →
+              </button>
+              <span id="labelAllSettled" class="badge badge-success" style="display: inline-block;">
+                ✓ Account Fully Settled
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payments Ledger Table -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Audited Payment Receipts & Transactions</h3>
+              <p class="card-subtitle">Official tax invoices eligible for corporate reimbursement and luxury GST audit</p>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Invoice No</th>
+                  <th>Transaction ID</th>
+                  <th>Date</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Tax Folio</th>
+                </tr>
+              </thead>
+              <tbody id="guestPaymentsTableBody">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 6: LOYALTY CLUB & REWARDS -->
+      <!-- =================================================================== -->
+      <div id="tab-loyalty" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Grand Royale Club & Privileges</h1>
+            <p class="page-subtitle">Exclusive tier benefits, reward points redemption, and curated luxury access.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 24px;">
+          <!-- Holographic VIP Metal Card -->
+          <div class="vip-card-metal">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <div>
+                <div style="font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: #fbbf24; font-weight: 700;">
+                  GRAND ROYALE PRESTIGE CLUB
+                </div>
+                <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-top: 4px;" id="loyaltyCardTier">
+                  VIP Platinum
+                </h3>
+              </div>
+              <div style="font-size: 1.8rem;">👑</div>
+            </div>
+
+            <div style="margin: 32px 0 20px;">
+              <div style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase;">Member ID</div>
+              <div style="font-family: monospace; font-size: 1.25rem; letter-spacing: 0.1em; color: #fff;" id="loyaltyCardNumber">
+                GR-PLAT-2026-441
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+              <div>
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Member Name</div>
+                <div style="font-weight: 700; font-size: 1.05rem;" id="loyaltyCardName">Dr. Sunita Rao</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.75rem; color: #94a3b8; text-transform: uppercase;">Rewards Balance</div>
+                <div style="font-weight: 800; color: #fbbf24; font-size: 1.3rem;" id="loyaltyCardPoints">3,850 Pts</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier Progress Box -->
+          <div class="card">
+            <h3 class="card-title">Tier Progression</h3>
+            <p class="card-subtitle">Your pathway to Royal Sovereign Lifetime Status</p>
+
+            <div style="margin: 20px 0;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px;">
+                <span>Current Tier: <strong>VIP Platinum</strong></span>
+                <span style="color: var(--gold); font-weight: 700;">80% to Sovereign</span>
+              </div>
+              <div style="width: 100%; height: 10px; background: var(--bg-subtle); border-radius: var(--radius-full); overflow: hidden;">
+                <div style="width: 80%; height: 100%; background: var(--gold-gradient); border-radius: var(--radius-full);"></div>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
+                Complete 2 more qualifying luxury nights to unlock guaranteed Presidential Suite upgrades.
+              </div>
+            </div>
+
+            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 12px;">Active Member Privileges</h4>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem;">
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--emerald); font-weight: bold;">✓</span> Guaranteed 2:00 PM Late Check-Out
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--emerald); font-weight: bold;">✓</span> Complimentary Daily Champagne Breakfast for 2
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--emerald); font-weight: bold;">✓</span> 20% Privilege Discount across all Resort Dining & Spas
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <span style="color: var(--emerald); font-weight: bold;">✓</span> Chauffeur Mercedes S-Class Airport Transfers
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Rewards Points Catalog -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Redeem Rewards Points</h3>
+              <p class="card-subtitle">Redeem your accumulated points for instant dining credits, spa sessions, and suite upgrades</p>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+            <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; background: var(--bg-surface);">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">🥞</div>
+              <div style="font-weight: 700; font-size: 1rem; margin-bottom: 4px;">Royal Sunday Champagne Brunch</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Lavish multi-course buffet for 2 at The Palm Court.</div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--gold);">1,200 Pts</span>
+                <button class="btn btn-secondary btn-sm" onclick="redeemPoints('Royal Sunday Brunch', 1200)">Redeem</button>
+              </div>
+            </div>
+
+            <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; background: var(--bg-surface);">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">💆‍♀️</div>
+              <div style="font-weight: 700; font-size: 1rem; margin-bottom: 4px;">60-Min Ayurvedic Spa Ritual</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Warm herbal poultice massage & Himalayan steam bath.</div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--gold);">2,500 Pts</span>
+                <button class="btn btn-secondary btn-sm" onclick="redeemPoints('60-Min Ayurvedic Spa', 2500)">Redeem</button>
+              </div>
+            </div>
+
+            <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; background: var(--bg-surface);">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">🏖️</div>
+              <div style="font-weight: 700; font-size: 1rem; margin-bottom: 4px;">Private Beach Cabana Day Pass</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Full day private cabana with fresh fruit & Moët Champagne.</div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--gold);">1,800 Pts</span>
+                <button class="btn btn-secondary btn-sm" onclick="redeemPoints('Beach Cabana Day Pass', 1800)">Redeem</button>
+              </div>
+            </div>
+
+            <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; background: var(--bg-surface);">
+              <div style="font-size: 1.5rem; margin-bottom: 6px;">🏰</div>
+              <div style="font-weight: 700; font-size: 1rem; margin-bottom: 4px;">Guaranteed Suite Upgrade</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Upgrade any Deluxe room to an Executive Ocean Suite.</div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--gold);">3,500 Pts</span>
+                <button class="btn btn-secondary btn-sm" onclick="redeemPoints('Guaranteed Suite Upgrade', 3500)">Redeem</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TAB 7: GUEST PREFERENCES & PROFILE -->
+      <!-- =================================================================== -->
+      <div id="tab-preferences" class="guest-tab-pane" style="display: none;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Guest Profile & Stay Preferences</h1>
+            <p class="page-subtitle">Customize your room preferences, pillows, dietary restrictions, and contact details.</p>
+          </div>
+        </div>
+
+        <div class="card" style="max-width: 800px;">
+          <form onsubmit="handleSaveGuestPreferences(event)">
+            <h3 class="card-title" style="margin-bottom: 16px;">Personal Information</h3>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prefName">Full Name</label>
+                <input type="text" id="prefName" required>
+              </div>
+              <div class="form-group">
+                <label for="prefEmail">Email Address (Login ID)</label>
+                <input type="email" id="prefEmail" required readonly style="background: var(--bg-subtle);">
+              </div>
+              <div class="form-group">
+                <label for="prefPhone">Phone Number</label>
+                <input type="text" id="prefPhone" required>
+              </div>
+              <div class="form-group">
+                <label for="prefCity">City & Country</label>
+                <input type="text" id="prefCity" required>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3 class="card-title" style="margin-bottom: 16px;">Bespoke Suite Preferences</h3>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prefPillow">Pillow Selection</label>
+                <select id="prefPillow">
+                  <option value="Egyptian Goose Feather">Egyptian Goose Feather (Ultra Soft)</option>
+                  <option value="Orthopedic Memory Foam">Orthopedic Memory Foam</option>
+                  <option value="Hypoallergenic Microfiber">Hypoallergenic Microfiber</option>
+                  <option value="Organic Buckwheat Lavender">Organic Buckwheat with French Lavender</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prefFloor">Floor & View Preference</label>
+                <select id="prefFloor">
+                  <option value="High Floor Ocean Facing">High Floor - Direct Ocean Sunset</option>
+                  <option value="Penthouse Sky Deck">Top Floor Penthouse / Sky Deck</option>
+                  <option value="Quiet Garden Wing">Quiet Garden Wing (Away from Elevators)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prefDietary">Dietary Preferences</label>
+                <select id="prefDietary">
+                  <option value="No Restrictions">No Dietary Restrictions</option>
+                  <option value="Vegetarian">Strict Vegetarian</option>
+                  <option value="Vegan & Plant-Based">Vegan & Plant-Based</option>
+                  <option value="Gluten-Free">Gluten-Free / Celiac</option>
+                  <option value="Halal Certified">Halal Certified</option>
+                  <option value="Jain / Satvik">Jain / Satvik Gourmet</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prefNewspaper">Morning Newspaper & Journal</label>
+                <select id="prefNewspaper">
+                  <option value="Financial Times & Mint">Financial Times & Mint</option>
+                  <option value="The Wall Street Journal">The Wall Street Journal</option>
+                  <option value="The Times of India">The Times of India</option>
+                  <option value="Digital iPad Edition">Digital Tablet / Paperless</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prefNotes">Special Requests & Medical or Allergies</label>
+              <textarea id="prefNotes" rows="3" placeholder="e.g. Feather allergy, preferred suite ambient temperature 20°C, late afternoon turndown..."></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+              <button type="submit" class="btn btn-primary">
+                Save & Update My Preferences
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ======================================================================= -->
+<!-- FLOATING CART BUTTON (FOR ROOM SERVICE & DINING) -->
+<!-- ======================================================================= -->
+<div class="cart-floating-badge" id="floatingCartBadge" onclick="openCartModal()" style="display: none;">
+  <span>🍽️</span>
+  <span>Room Order (<span id="cartCountBadge">0</span> items)</span>
+  <span style="font-weight: 800; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 12px;" id="cartTotalBadge">₹0</span>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL: BOOK SUITE -->
+<!-- ======================================================================= -->
+<div class="modal-overlay" id="bookSuiteModal">
+  <div class="modal-container large">
+    <div class="modal-header">
+      <div>
+        <h3 id="modalBookSuiteTitle">Reserve Luxury Suite</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);" id="modalBookSuiteSubtitle">
+          Grand Royale Palace & Resort
+        </p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('bookSuiteModal')">✕</button>
+    </div>
+    <form onsubmit="handleConfirmBooking(event)">
+      <div class="modal-body">
+        <input type="hidden" id="modalBookRoomId">
+        <input type="hidden" id="modalBookRoomNumber">
+        <input type="hidden" id="modalBookPricePerNight">
+
+        <div style="display: flex; gap: 16px; margin-bottom: 20px; background: var(--bg-subtle); padding: 14px; border-radius: var(--radius-md);">
+          <img id="modalBookRoomImg" src="" alt="Suite Image" style="width: 110px; height: 80px; object-fit: cover; border-radius: var(--radius-sm);">
+          <div>
+            <h4 id="modalBookRoomName" style="font-size: 1.1rem; margin-bottom: 4px;">Suite Name</h4>
+            <div id="modalBookRoomMeta" style="font-size: 0.82rem; color: var(--text-muted);">Floor 3 • 1 King Bed • Max 2 Guests</div>
+            <div style="font-weight: 700; color: var(--gold); font-size: 1.05rem; margin-top: 4px;" id="modalBookRoomPriceTag">₹26,000 / night</div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="mCheckIn">Check-In Date</label>
+            <input type="date" id="mCheckIn" required onchange="calculateModalBookingTotal()">
+          </div>
+          <div class="form-group">
+            <label for="mCheckOut">Check-Out Date</label>
+            <input type="date" id="mCheckOut" required onchange="calculateModalBookingTotal()">
+          </div>
+          <div class="form-group">
+            <label for="mGuests">Number of Guests</label>
+            <select id="mGuests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mPaymentOption">Payment Method</label>
+            <select id="mPaymentOption">
+              <option value="Pay Now">Pay Now (Credit Card / UPI Advance)</option>
+              <option value="Pay at Hotel">Pay at Check-In (Settle Later)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mSpecialRequests">Special Requests & In-Suite Arrangements</label>
+          <input type="text" id="mSpecialRequests" placeholder="e.g. Honeymoon setup, late check-in 8 PM, high floor, airport pickup...">
+        </div>
+
+        <!-- Price Breakdown Box -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-top: 16px;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 8px;">
+            <span>Room Charges (<span id="mNightsCount">1</span> nights × <span id="mRatePerNight">₹0</span>)</span>
+            <span id="mSubtotal">₹0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 8px; color: var(--text-muted);">
+            <span>GST Luxury Tax (12%)</span>
+            <span id="mTaxAmount">₹0</span>
+          </div>
+          <div class="divider" style="margin: 8px 0;"></div>
+          <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; color: var(--text-main);">
+            <span>Grand Total</span>
+            <span style="color: var(--gold);" id="mGrandTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('bookSuiteModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btnConfirmBooking">
+          Confirm Reservation & Book →
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL: GUEST CART & IN-ROOM DINING CHECKOUT -->
+<!-- ======================================================================= -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <div>
+        <h3>Your In-Room Dining & Service Cart</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Delivering directly to your suite</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="cartItemsList" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+        <!-- Cart items injected dynamically -->
+      </div>
+
+      <div class="form-group">
+        <label for="cartDeliveryRoom">Delivery Room / Suite</label>
+        <input type="text" id="cartDeliveryRoom" readonly style="background: var(--bg-subtle);">
+      </div>
+
+      <div class="form-group">
+        <label for="cartSpecialInstructions">Chef / Butler Instructions</label>
+        <input type="text" id="cartSpecialInstructions" placeholder="e.g. Extra cutlery, no ice in champagne, deliver in 30 mins...">
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 14px; border-radius: var(--radius-md); margin-top: 16px;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
+          <span>Items Total</span>
+          <span id="cartSubtotalText">₹0</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
+          <span>In-Suite Service & Tax (5%)</span>
+          <span id="cartTaxText">₹0</span>
+        </div>
+        <div class="divider" style="margin: 8px 0;"></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem;">
+          <span>Room Bill Total</span>
+          <span style="color: var(--gold);" id="cartGrandTotalText">₹0</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="clearCart()">Clear Cart</button>
+      <button type="button" class="btn btn-primary" onclick="submitRoomServiceOrder()">
+        Dispatch Order to Kitchen / Butler →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL: ITEMIZED TAX FOLIO / INVOICE VIEWER -->
+<!-- ======================================================================= -->
+<div class="modal-overlay" id="folioModal">
+  <div class="modal-container large">
+    <div class="modal-header">
+      <div>
+        <h3>Official Tax Invoice & Folio</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Grand Royale Luxury Palace & Resort</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('folioModal')">✕</button>
+    </div>
+    <div class="modal-body" id="folioPrintableArea" style="background: #fff; color: #000; padding: 24px; border-radius: var(--radius-sm);">
+      <!-- Folio invoice rendered dynamically via JS -->
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('folioModal')">Close</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        🖨️ Print / Download PDF Invoice
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL: SETTLE OUTSTANDING BILL -->
+<!-- ======================================================================= -->
+<div class="modal-overlay" id="settleBillModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <div>
+        <h3>Settle Suite Balance</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">Secure Online Payment Gateway</p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('settleBillModal')">✕</button>
+    </div>
+    <form onsubmit="handleProcessPayment(event)">
+      <div class="modal-body">
+        <div style="background: var(--bg-subtle); padding: 16px; border-radius: var(--radius-md); text-align: center; margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted);">Amount Due</div>
+          <div style="font-size: 1.8rem; font-weight: 800; color: var(--gold);" id="settleAmountLabel">₹0.00</div>
+        </div>
+
+        <div class="form-group">
+          <label for="payMethod">Payment Channel</label>
+          <select id="payMethod" required>
+            <option value="UPI (Google Pay / PhonePe)">UPI (Google Pay / PhonePe / Paytm)</option>
+            <option value="Credit Card (Visa / Amex / MasterCard)">Credit Card (Visa / Amex / MasterCard)</option>
+            <option value="Corporate Net Banking">Corporate Net Banking (HDFC / ICICI / SBI)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="payReference">Cardholder / UPI ID</label>
+          <input type="text" id="payReference" placeholder="e.g. sunita@okaxis or 4532 •••• •••• 9012" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('settleBillModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+          Authorize & Pay Instantly →
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL: QUICK ADD ROOM & RESERVE SUITE -->
+<!-- ======================================================================= -->
+<div class="modal-overlay" id="quickAddRoomModal">
+  <div class="modal-container large">
+    <div class="modal-header">
+      <div>
+        <h3 style="display: flex; align-items: center; gap: 8px;">
+          <span>🏨</span> Add Room & Reserve Suite
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Select a suite and add it directly to your reservation
+        </p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('quickAddRoomModal')">✕</button>
+    </div>
+    <form onsubmit="handleQuickAddRoomSubmit(event)">
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="qarSelectRoom">Select Room / Suite *</label>
+          <select id="qarSelectRoom" onchange="handleQarRoomChange()" required style="padding: 10px 14px; font-weight: 600; font-size: 0.95rem;">
+            <!-- Populated dynamically via JS with all available rooms -->
+          </select>
+        </div>
+
+        <!-- Room Preview Card -->
+        <div id="qarRoomPreviewBox" style="display: flex; gap: 16px; margin-bottom: 20px; background: var(--bg-subtle); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color); align-items: center;">
+          <img id="qarRoomImg" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80" alt="Room Preview" style="width: 120px; height: 85px; object-fit: cover; border-radius: var(--radius-sm);">
+          <div>
+            <h4 id="qarRoomTitle" style="font-size: 1.1rem; margin-bottom: 4px;">Suite Preview</h4>
+            <div id="qarRoomMeta" style="font-size: 0.82rem; color: var(--text-muted);">Floor 1 • 1 King Bed • Max 2 Guests</div>
+            <div id="qarRoomPriceTag" style="font-weight: 700; color: var(--gold); font-size: 1.1rem; margin-top: 4px;">₹6,500 / night</div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="qarCheckIn">Check-In Date *</label>
+            <input type="date" id="qarCheckIn" required onchange="calculateQarTotal()">
+          </div>
+          <div class="form-group">
+            <label for="qarCheckOut">Check-Out Date *</label>
+            <input type="date" id="qarCheckOut" required onchange="calculateQarTotal()">
+          </div>
+          <div class="form-group">
+            <label for="qarGuests">Number of Guests</label>
+            <select id="qarGuests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qarPayment">Payment Preference</label>
+            <select id="qarPayment">
+              <option value="Pay at Hotel">Pay at Check-In (Settle Later)</option>
+              <option value="Pay Now">Pay Now (Credit Card / UPI Advance)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="qarSpecialRequests">Special Requests / Preferences</label>
+          <input type="text" id="qarSpecialRequests" placeholder="e.g. High floor, ocean view, honeymoon setup, late check-in...">
+        </div>
+
+        <!-- Estimated Total Box -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-top: 14px;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px;">
+            <span>Room Charges (<span id="qarNightsLabel">1</span> nights × <span id="qarRateLabel">₹0</span>)</span>
+            <span id="qarSubtotalLabel">₹0</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
+            <span>Hospitality GST (12%)</span>
+            <span id="qarTaxLabel">₹0</span>
+          </div>
+          <div class="divider" style="margin: 8px 0;"></div>
+          <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem;">
+            <span>Total Estimated Bill</span>
+            <span style="color: var(--gold);" id="qarGrandTotalLabel">₹0</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('quickAddRoomModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btnQarSubmit" style="background: var(--gold-gradient); border-color: var(--gold); font-weight: 700;">
+          Confirm & Add Room Reservation →
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================================================================= -->
+<!-- MODAL: USER AUTHENTICATION & REGISTRATION MODAL -->
+<!-- ======================================================================= -->
+<div class="modal-overlay" id="userAuthModal">
+  <div class="modal-container large">
+    <div class="modal-header">
+      <div>
+        <h3 style="display: flex; align-items: center; gap: 8px;">
+          <span>👤</span> User Panel Authentication
+        </h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Sign in to your account, register as a new guest user, or select a demo profile
+        </p>
+      </div>
+      <button class="modal-close-btn" onclick="closeModal('userAuthModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      
+      <!-- Subtabs: Sign In vs Register New User -->
+      <div style="display: flex; gap: 8px; margin-bottom: 20px; background: var(--bg-subtle); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+        <button type="button" class="portal-tab-btn active" id="modalAuthTabSignIn" onclick="switchModalAuthTab('signin')" style="flex: 1; padding: 8px 14px; font-size: 0.9rem; border-radius: 4px; font-weight: 700;">
+          User Sign In
+        </button>
+        <button type="button" class="portal-tab-btn" id="modalAuthTabRegister" onclick="switchModalAuthTab('register')" style="flex: 1; padding: 8px 14px; font-size: 0.9rem; border-radius: 4px; font-weight: 700;">
+          ✨ Register New User
+        </button>
+      </div>
+
+      <!-- VIEW 1: USER SIGN IN -->
+      <div id="modalAuthViewSignIn">
+        <form onsubmit="handleModalUserSignIn(event)">
+          <div class="form-group">
+            <label for="modalLoginEmail">Email Address, Phone, or Booking ID</label>
+            <input type="text" id="modalLoginEmail" placeholder="e.g. sunita.rao@apollo.org, +91 98765 43210, or B-1004" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="modalLoginPassword">Password</label>
+              <span style="font-size: 0.75rem; color: var(--gold); font-weight: 600;">Demo pass: guest123</span>
+            </div>
+            <input type="password" id="modalLoginPassword" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-weight: 700; background: var(--gold-gradient); border-color: var(--gold); margin-bottom: 12px;">
+            Sign In to User Panel →
+          </button>
+        </form>
+      </div>
+
+      <!-- VIEW 2: NEW USER REGISTRATION -->
+      <div id="modalAuthViewRegister" style="display: none;">
+        <form onsubmit="handleModalUserRegister(event)">
+          <div class="form-grid-3" style="gap: 12px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="modalRegName">Full Name *</label>
+              <input type="text" id="modalRegName" placeholder="e.g. Siddharth Mehra" required autocomplete="name">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="modalRegEmail">Email Address *</label>
+              <input type="email" id="modalRegEmail" placeholder="siddharth@example.com" required autocomplete="email">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="modalRegPhone">Phone Number *</label>
+              <input type="tel" id="modalRegPhone" placeholder="+91 98765 11223" value="+91 " required autocomplete="tel">
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="modalRegPass">Password *</label>
+              <input type="password" id="modalRegPass" placeholder="Min. 4 characters" required minlength="4" autocomplete="new-password">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="modalRegPassConfirm">Confirm Password *</label>
+              <input type="password" id="modalRegPassConfirm" placeholder="Re-enter password" required minlength="4" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 14px;">
+            <label for="modalRegCity">City / Location</label>
+            <input type="text" id="modalRegCity" placeholder="e.g. Mumbai, Bangalore, London" value="Mumbai">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-weight: 700; background: var(--gold-gradient); border-color: var(--gold); margin-bottom: 12px;">
+            Create Account & Enter User Panel →
+          </button>
+        </form>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Quick Stay Lookup by Booking ID -->
+      <div class="form-group" style="margin-top: 16px;">
+        <label for="lookupGuestInput">Lookup Existing Stay by Guest Email or Booking ID</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="lookupGuestInput" placeholder="e.g. sunita.rao@apollo.org or B-1004">
+          <button type="button" class="btn btn-primary" onclick="handleLookupGuest()">
+            Find Stay
+          </button>
+        </div>
+      </div>
+
+      <!-- Demo Verified Guest Profiles (Instant 1-Click Select) -->
+      <div style="margin-top: 18px;">
+        <label style="font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; display: block;">
+          1-Click Switch to Verified Demo Guest Profiles:
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 8px;" id="guestSwitcherCards">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js?v=2.6"></script>
+<script src="js/user-panel.js?v=2.6"></script>
+</body>
+</html>

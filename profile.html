@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Configuration | Grand Royale Hotel & Resort</title>
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏨</text></svg>">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <div class="brand-title">Grand Royale</div>
+        <div class="brand-subtitle">Palace & Resort</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main Operations</div>
+      <a href="dashboard.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="rooms.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+        <span>Rooms & Suites</span>
+        <span class="nav-badge">12</span>
+      </a>
+      <a href="bookings.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+        <span>Reservations</span>
+      </a>
+      <a href="customers.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Guest Directory</span>
+      </a>
+      <a href="payments.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Billing & Folio</span>
+      </a>
+
+      <div class="nav-section-title">Administration</div>
+      <a href="reports.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+        <span>Reports & Analytics</span>
+      </a>
+      <a href="profile.html" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        <span>Property Settings</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-mini-card">
+        <div class="user-avatar-sm">A</div>
+        <div class="user-mini-meta">
+          <div class="user-mini-name">Admin Executive</div>
+          <div class="user-mini-role">Staff Terminal</div>
+        </div>
+      </div>
+      <button type="button" class="btn-sidebar-logout" onclick="handleStaffLogout()" style="width: 100%; border: none; cursor: pointer; text-align: left;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Exit Terminal</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-menu-toggle" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="22" height="22"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+        </button>
+        <div class="topbar-clock">
+          <span class="status-dot"></span>
+          <span id="liveClock">Loading Clock...</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Theme"></button>
+        <div class="user-profile-badge">
+          <div class="user-profile-avatar">A</div>
+          <span class="user-profile-name">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="page-header-title">
+          <h1>Property Settings & Admin Profile</h1>
+          <p>Configure hotel property metadata, tax identification, and staff terminal privileges.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" onclick="if(confirm('Reset all demo data back to default luxury dataset?')){appStore.resetDemoData(); location.reload();}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+            <span>Reset Demo Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ADMIN HERO PROFILE CARD -->
+      <section class="card" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary-gradient); color: white; display: grid; place-items: center; font-size: 2rem; font-weight: 800; border: 4px solid var(--bg-surface); box-shadow: var(--shadow-md);">
+            A
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <h2 style="font-size: 1.45rem; font-weight: 800; color: var(--text-main);">Admin Executive</h2>
+              <span class="badge badge-confirmed">Active Operator</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 2px;">General Manager & System Administrator • Grand Royale Hotel</p>
+            <div style="display: flex; gap: 14px; font-size: 0.8rem; color: var(--text-subtle); margin-top: 6px;">
+              <span>Terminal: #POS-01</span> •
+              <span>IP: 192.168.1.100 (Internal)</span> •
+              <span>Role: Superuser</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <button class="btn btn-secondary btn-sm" onclick="showToast('Password Prompt', 'Security link sent to registered email.', 'info')">
+            Change Password
+          </button>
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN CONFIGURATION -->
+      <div class="profile-grid-split">
+        <!-- Left: Hotel Property Information Form -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Property Legal & Tax Configuration</h2>
+          </div>
+
+          <form onsubmit="handleSaveSettings(event)">
+            <div class="form-group">
+              <label>Hotel Legal Commercial Name *</label>
+              <input type="text" id="settingHotelName" required>
+            </div>
+
+            <div class="form-group">
+              <label>Physical Address (Printed on Invoices) *</label>
+              <input type="text" id="settingAddress" required>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Concierge Phone *</label>
+                <input type="tel" id="settingPhone" required>
+              </div>
+              <div class="form-group">
+                <label>Official Concierge Email *</label>
+                <input type="email" id="settingEmail" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>GSTIN / Tax Identification *</label>
+                <input type="text" id="settingGstin" required>
+              </div>
+              <div class="form-group">
+                <label>Standard GST Tax Rate</label>
+                <select id="settingTaxRate">
+                  <option value="12" selected>12% Luxury Hospitality GST</option>
+                  <option value="18">18% Standard GST</option>
+                  <option value="0">0% Exempt</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Default Check-In Time</label>
+                <input type="text" value="14:00 (2:00 PM)">
+              </div>
+              <div class="form-group">
+                <label>Default Check-Out Time</label>
+                <input type="text" value="11:00 (11:00 AM)">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+              Save Property Configuration
+            </button>
+          </form>
+        </section>
+
+        <!-- Right: Staff Roles & Access Ledger -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Authorized Terminal Users</h2>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong>admin</strong>
+                <div style="font-size: 0.78rem; color: var(--text-muted)">General Manager (Full Access)</div>
+              </div>
+              <span class="badge badge-confirmed">Active</span>
+            </div>
+
+            <div style="padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong>reception</strong>
+                <div style="font-size: 0.78rem; color: var(--text-muted)">Front Desk Concierge</div>
+              </div>
+              <span class="badge badge-confirmed">Active</span>
+            </div>
+
+            <div style="padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong>housekeeping</strong>
+                <div style="font-size: 0.78rem; color: var(--text-muted)">Room Status & Cleaning Staff</div>
+              </div>
+              <span class="badge badge-confirmed">Active</span>
+            </div>
+
+            <div style="padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong>accounts</strong>
+                <div style="font-size: 0.78rem; color: var(--text-muted)">Tax & Billing Auditor</div>
+              </div>
+              <span class="badge badge-confirmed">Active</span>
+            </div>
+          </div>
+
+          <button class="btn btn-secondary btn-full" style="margin-top: 20px;" onclick="showToast('Staff Management', 'Add staff modal available in enterprise tier.', 'info')">
+            + Add Staff Terminal
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js?v=2.5"></script>
+</body>
+</html>

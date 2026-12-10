@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Grand Royale Hotel & Resort</title>
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏨</text></svg>">
+</head>
+<body>
+
+<div class="login-page-wrap">
+  <!-- Left Luxury Hero Showcase -->
+  <div class="login-left-showcase">
+    <div class="login-showcase-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <h2 style="font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: -0.01em;">Grand Royale</h2>
+        <p style="font-size: 0.75rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Palace & Luxury Resort</p>
+      </div>
+    </div>
+
+    <div class="login-showcase-hero">
+      <span class="badge" style="background: rgba(217, 119, 6, 0.2); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); margin-bottom: 16px;">
+        ★ ★ ★ ★ ★ Forbes 5-Star Certified PMS
+      </span>
+      <h1>Excellence in Luxury Hospitality Management</h1>
+      <p>Streamline front desk check-ins, VIP concierge bookings, room housekeeping schedules, and automated billing through a unified executive portal.</p>
+
+      <div class="login-stats-pills">
+        <div class="login-stat-pill">
+          <strong>98.4%</strong>
+          <span>Peak Occupancy</span>
+        </div>
+        <div class="login-stat-pill">
+          <strong>48 Suites</strong>
+          <span>Under Active Control</span>
+        </div>
+        <div class="login-stat-pill">
+          <strong>4.9 ★</strong>
+          <span>Guest Satisfaction</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size: 0.8rem; color: #64748b;">
+      © 2026 Grand Royale Hotel Group. All rights reserved. Enterprise PMS Edition.
+    <  <!-- Right Form Container -->
+  <div class="login-right-form-wrap">
+    <div class="login-form-card">
+      
+      <!-- Security / Role Separation Alert Banner (Shown if user attempted unauthorized admin access) -->
+      <div id="accessAlertBanner" style="display: none; margin-bottom: 20px; padding: 12px 16px; border-radius: var(--radius-sm); background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; font-size: 0.88rem; line-height: 1.4;">
+        <div style="font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
+          <span>⛔</span> <span id="accessAlertTitle">Access Restricted</span>
+        </div>
+        <div id="accessAlertMessage">Staff credentials required to access the Hotel Management Admin Terminal.</div>
+      </div>
+
+      <!-- Portal Mode Selector -->
+      <div class="portal-switch-tabs">
+        <button type="button" class="portal-tab-btn active" id="tabBtnStaff" onclick="switchLoginPortal('staff')">
+          <span>🛎️</span> Staff Terminal (Admin)
+        </button>
+        <button type="button" class="portal-tab-btn" id="tabBtnGuest" onclick="switchLoginPortal('guest')">
+          <span>👑</span> Guest User Panel
+        </button>
+      </div>
+
+      <!-- STAFF LOGIN VIEW (HOTEL MANAGEMENT PMS ONLY) -->
+      <div id="staffLoginForm">
+        <div class="login-form-header">
+          <h2>Staff Portal Access</h2>
+          <p>Restricted to Hotel Staff, Receptionists, and General Managers</p>
+        </div>
+
+        <form onsubmit="login(event)">
+          <div class="form-group">
+            <label for="username">Staff Username</label>
+            <input type="text" id="username" placeholder="e.g. admin, reception, manager" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Staff Password</label>
+            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 0.85rem;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-muted);">
+              <input type="checkbox" checked style="width: auto;"> Remember terminal
+            </label>
+            <a href="#" onclick="showToast('Admin Credentials', 'Default demo accounts: admin / admin123, reception / hotel123, manager / manager123', 'info'); return false;">Forgot access?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-size: 0.98rem;">
+            Authenticate & Enter Admin Terminal →
+          </button>
+
+          <!-- One-Click Demo Quick Fill Buttons -->
+          <div class="demo-account-pills">
+            <h6>Quick Demo Staff Logins</h6>
+            <div class="demo-quick-buttons">
+              <button type="button" class="demo-quick-btn" onclick="fillDemo('admin', 'admin123')">
+                🔑 Admin
+              </button>
+              <button type="button" class="demo-quick-btn" onclick="fillDemo('reception', 'hotel123')">
+                🛎️ Reception
+              </button>
+              <button type="button" class="demo-quick-btn" onclick="fillDemo('manager', 'manager123')">
+                👔 Manager
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- GUEST PORTAL / USER PANEL VIEW (FOR USERS & NEW USERS) -->
+      <div id="guestLoginForm" style="display: none;">
+        <div class="login-form-header">
+          <h2>Guest User Panel</h2>
+          <p>Login or register as a new user to book rooms, explore hotel info, view reviews & more</p>
+        </div>
+
+        <!-- Guest Subtabs: Sign In vs New User Register -->
+        <div style="display: flex; gap: 8px; margin-bottom: 16px; background: var(--bg-subtle); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+          <button type="button" class="portal-tab-btn active" id="btnGuestTabSignIn" onclick="switchGuestAuthMode('signin')" style="flex: 1; padding: 6px 10px; font-size: 0.85rem; border-radius: 4px;">
+            User Sign In
+          </button>
+          <button type="button" class="portal-tab-btn" id="btnGuestTabRegister" onclick="switchGuestAuthMode('register')" style="flex: 1; padding: 6px 10px; font-size: 0.85rem; border-radius: 4px;">
+            ✨ New User Register
+          </button>
+        </div>
+
+        <!-- FORM 1: EXISTING USER LOGIN -->
+        <form id="guestSignInForm" onsubmit="handleGuestUserLogin(event)">
+          <div class="form-group">
+            <label for="guestEmailInput">Email Address, Phone, or Booking ID</label>
+            <input type="text" id="guestEmailInput" placeholder="e.g. sunita.rao@apollo.org, +91 98765 43210, or B-1004" required autocomplete="username">
+          </div>
+
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label for="guestPasswordInput">Password</label>
+              <span style="font-size: 0.75rem; color: var(--gold); font-weight: 600;">Demo pass: guest123</span>
+            </div>
+            <input type="password" id="guestPasswordInput" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-size: 0.98rem; background: var(--gold-gradient); border-color: var(--gold); margin-bottom: 10px;">
+            Sign In to User Panel →
+          </button>
+
+          <!-- 1-Click Instant Guest / Visitor Access Button -->
+          <button type="button" class="btn btn-secondary btn-full" onclick="quickLoginGuest('visitor@grandroyale.com', 'Distinguished Guest', '+91 98765 00000')" style="padding: 10px; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>✨</span>
+            <span>1-Click Continue as Visitor (Browse Info & Reviews)</span>
+          </button>
+        </form>
+
+        <!-- FORM 2: NEW USER REGISTRATION -->
+        <form id="guestRegisterForm" onsubmit="handleGuestUserRegister(event)" style="display: none;">
+          <div class="form-group">
+            <label for="regGuestName">Full Name *</label>
+            <input type="text" id="regGuestName" placeholder="e.g. Rohan Sharma" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="regGuestEmail">Email Address *</label>
+            <input type="email" id="regGuestEmail" placeholder="e.g. rohan.sharma@gmail.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="regGuestPhone">Phone Number *</label>
+            <input type="tel" id="regGuestPhone" placeholder="e.g. +91 98765 43210" value="+91 " required autocomplete="tel">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label for="regGuestPassword">Password *</label>
+              <input type="password" id="regGuestPassword" placeholder="Min. 4 characters" required minlength="4" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label for="regGuestPasswordConfirm">Confirm Password *</label>
+              <input type="password" id="regGuestPasswordConfirm" placeholder="Re-enter password" required minlength="4" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regGuestCity">City / Location</label>
+            <input type="text" id="regGuestCity" placeholder="e.g. Mumbai, Delhi, London" value="Mumbai">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="padding: 12px; font-size: 0.98rem; background: var(--gold-gradient); border-color: var(--gold); margin-bottom: 10px;">
+            Create Account & Enter User Panel →
+          </button>
+        </form>
+
+        <!-- Demo Verified Accounts Quick Fill -->
+        <div class="demo-account-pills">
+          <h6>1-Click Verified Guest Logins (Auto-Fills with "guest123")</h6>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+            <button type="button" class="demo-quick-btn" style="text-align: left; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;" onclick="quickLoginGuest('sunita.rao@apollo.org', 'Dr. Sunita Rao')">
+              <div>
+                <strong>👑 Dr. Sunita Rao</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Suite 301 • VIP Platinum • Active Stay</div>
+              </div>
+              <span class="badge" style="background: rgba(217,119,6,0.2); color: var(--gold);">Login →</span>
+            </button>
+
+            <button type="button" class="demo-quick-btn" style="text-align: left; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;" onclick="quickLoginGuest('rahul.patel@gmail.com', 'Rahul Patel')">
+              <div>
+                <strong>🥇 Rahul Patel</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Suite 101 • Gold Guest • Active Stay</div>
+              </div>
+              <span class="badge" style="background: rgba(217,119,6,0.2); color: var(--gold);">Login →</span>
+            </button>
+
+            <button type="button" class="demo-quick-btn" style="text-align: left; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;" onclick="quickLoginGuest('elena.r@luxurytravel.fr', 'Elena Rostova')">
+              <div>
+                <strong>🥈 Elena Rostova</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Suite 102 • Silver • Upcoming Stay</div>
+              </div>
+              <span class="badge" style="background: rgba(217,119,6,0.2); color: var(--gold);">Login →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js?v=2.6"></script>
+</body>
+</html>

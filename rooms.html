@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Management | Grand Royale Hotel & Resort</title>
+  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏨</text></svg>">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14v2H5v-2z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-info">
+        <div class="brand-title">Grand Royale</div>
+        <div class="brand-subtitle">Palace & Resort</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main Operations</div>
+      <a href="dashboard.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="rooms.html" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+        <span>Rooms & Suites</span>
+        <span class="nav-badge">12</span>
+      </a>
+      <a href="bookings.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+        <span>Reservations</span>
+      </a>
+      <a href="customers.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Guest Directory</span>
+      </a>
+      <a href="payments.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Billing & Folio</span>
+      </a>
+
+      <div class="nav-section-title">Administration</div>
+      <a href="reports.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+        <span>Reports & Analytics</span>
+      </a>
+      <a href="profile.html" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        <span>Property Settings</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-mini-card">
+        <div class="user-avatar-sm">A</div>
+        <div class="user-mini-meta">
+          <div class="user-mini-name">Admin Executive</div>
+          <div class="user-mini-role">Staff Terminal</div>
+        </div>
+      </div>
+      <button type="button" class="btn-sidebar-logout" onclick="handleStaffLogout()" style="width: 100%; border: none; cursor: pointer; text-align: left;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Exit Terminal</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="main">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-menu-toggle" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="22" height="22"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+        </button>
+        <div class="topbar-clock">
+          <span class="status-dot"></span>
+          <span id="liveClock">Loading Clock...</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="topbar-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Theme"></button>
+        <div class="user-profile-badge" onclick="window.location.href='profile.html'">
+          <div class="user-profile-avatar">A</div>
+          <span class="user-profile-name">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <div class="page-header">
+        <div class="page-header-title">
+          <h1>Suites & Room Inventory</h1>
+          <p>Inspect room occupancy, housekeeping turndown, and floor-by-floor suite availability.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary" onclick="window.print()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Print Layout</span>
+          </button>
+          <button class="btn btn-primary" onclick="openModal('addRoomModal')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>+ Add Room</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FILTER CONTROLS BAR -->
+      <div class="room-filters-bar">
+        <!-- Floor Tabs -->
+        <div class="filter-tabs">
+          <button class="filter-tab-btn active" onclick="setFloorFilter('all', this)">All Floors</button>
+          <button class="filter-tab-btn" onclick="setFloorFilter('1', this)">Floor 1 (Deluxe)</button>
+          <button class="filter-tab-btn" onclick="setFloorFilter('2', this)">Floor 2 (Executive)</button>
+          <button class="filter-tab-btn" onclick="setFloorFilter('3', this)">Floor 3 (Royal Villas)</button>
+          <button class="filter-tab-btn" onclick="setFloorFilter('4', this)">Floor 4 (Penthouse)</button>
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <!-- Status Dropdown Filter -->
+          <select class="select-filter" onchange="setStatusFilter(this.value)">
+            <option value="all">All Room Statuses</option>
+            <option value="available">🟢 Available Only</option>
+            <option value="occupied">🔵 Occupied</option>
+            <option value="cleaning">🟡 Cleaning / Turndown</option>
+            <option value="maintenance">🔴 Maintenance</option>
+          </select>
+
+          <!-- Search Input -->
+          <div class="search-input-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="roomSearchInput" placeholder="Search room # or suite..." oninput="renderRooms()">
+          </div>
+        </div>
+      </div>
+
+      <!-- ROOMS VISUAL GRID -->
+      <div class="room-grid" id="roomsContainer">
+        <!-- Dynamically rendered by renderRooms() -->
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD ROOM MODAL -->
+<div class="modal-overlay" id="addRoomModal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3>Add New Suite or Room</h3>
+      <button class="modal-close-btn" onclick="closeModal('addRoomModal')">✕</button>
+    </div>
+    <form onsubmit="handleAddRoom(event)">
+      <div class="modal-body">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Room Number *</label>
+            <input type="text" id="newRoomNumber" placeholder="e.g. 401" required>
+          </div>
+          <div class="form-group">
+            <label>Room Category *</label>
+            <select id="newRoomType" required>
+              <option value="Deluxe Ocean Suite">Deluxe Ocean Suite</option>
+              <option value="Executive Garden Suite">Executive Garden Suite</option>
+              <option value="Royal Sapphire Penthouse">Royal Sapphire Penthouse</option>
+              <option value="Presidential Sky Villa">Presidential Sky Villa</option>
+              <option value="Deluxe Twin Room">Deluxe Twin Room</option>
+              <option value="Standard Premium">Standard Premium</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>Floor *</label>
+            <select id="newRoomFloor">
+              <option value="1">Floor 1</option>
+              <option value="2">Floor 2</option>
+              <option value="3">Floor 3</option>
+              <option value="4">Floor 4 (Penthouse)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price / Night (INR) *</label>
+            <input type="number" id="newRoomPrice" placeholder="6500" required>
+          </div>
+          <div class="form-group">
+            <label>Bedding Configuration</label>
+            <select id="newRoomBed">
+              <option value="1 King Bed">1 King Bed</option>
+              <option value="2 Queen Beds">2 Queen Beds</option>
+              <option value="1 Canopy Super King">1 Canopy Super King</option>
+              <option value="3 King Beds (Villa)">3 King Beds (Villa)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Initial Status</label>
+          <select id="newRoomStatus">
+            <option value="available">Available (Clean & Ready)</option>
+            <option value="cleaning">Needs Cleaning</option>
+            <option value="maintenance">Under Maintenance</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('addRoomModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save New Room</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Quick Reservation Modal -->
+<div class="modal-overlay" id="newBookingModal">
+  <div class="modal-container large">
+    <div class="modal-header">
+      <h3>Create New Reservation</h3>
+      <button class="modal-close-btn" onclick="closeModal('newBookingModal')">✕</button>
+    </div>
+    <form onsubmit="handleCreateBooking(event)">
+      <div class="modal-body">
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>Full Guest Name *</label>
+            <input type="text" id="bkGuestName" placeholder="e.g. Vikram Singhania" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="bkGuestEmail" placeholder="guest@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="bkGuestPhone" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label>Room Assigned *</label>
+            <select id="bkRoomSelect" onchange="calculateBookingPrice()" required>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Check-In Date *</label>
+            <input type="date" id="bkCheckIn" value="2026-10-04" onchange="calculateBookingPrice()" required>
+          </div>
+          <div class="form-group">
+            <label>Check-Out Date *</label>
+            <input type="date" id="bkCheckOut" value="2026-10-07" onchange="calculateBookingPrice()" required>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-subtle); padding: 14px 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Duration:</span>
+            <strong id="bkCalculatedNights" style="margin-left: 6px;">3 Nights</strong>
+          </div>
+          <div>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Total Estimated Bill:</span>
+            <strong id="bkCalculatedPrice" style="font-size: 1.35rem; color: var(--primary); margin-left: 8px;">₹0</strong>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>Payment Status</label>
+            <select id="bkPaymentStatus">
+              <option value="Paid">Fully Paid (Advance / Card)</option>
+              <option value="Partial">Partial Deposit Paid</option>
+              <option value="Pending">Pay at Check-Out</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>VIP Notes & Special Requests</label>
+            <input type="text" id="bkNotes" placeholder="e.g. Airport pickup, early check-in">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('newBookingModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/app.js?v=2.5"></script>
+</body>
+</html>
